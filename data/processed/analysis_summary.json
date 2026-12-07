@@ -1,0 +1,317 @@
+{
+  "full_people_nodes": 452,
+  "full_people_edges": 6778,
+  "eras": [
+    {
+      "era": "2000-2009 (Early The National)",
+      "nodes": 73,
+      "edges": 1348,
+      "aaron_direct_collaborators": 67,
+      "communities": 3,
+      "top_edge_genres": {
+        "Indie & Alternative": 1348
+      },
+      "top_collaborators": [
+        {
+          "name": "Bryce Dessner",
+          "projects": 12,
+          "tracks": 82,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Scott Devendorf",
+          "projects": 12,
+          "tracks": 82,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Matt Berninger",
+          "projects": 12,
+          "tracks": 82,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Bryan Devendorf",
+          "projects": 12,
+          "tracks": 82,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Peter Katis",
+          "projects": 4,
+          "tracks": 25,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Padma Newsome",
+          "projects": 3,
+          "tracks": 26,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Nick Lloyd",
+          "projects": 3,
+          "tracks": 25,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Nate Martinez",
+          "projects": 2,
+          "tracks": 13,
+          "genre": "Indie & Alternative"
+        }
+      ]
+    },
+    {
+      "era": "2010-2016 (High Violet / Trouble Will Find Me / Indie Prod.)",
+      "nodes": 101,
+      "edges": 1296,
+      "aaron_direct_collaborators": 89,
+      "communities": 6,
+      "top_edge_genres": {
+        "Indie & Alternative": 1159,
+        "Classical & Score": 91,
+        "Folk & Americana": 43,
+        "Country": 3
+      },
+      "top_collaborators": [
+        {
+          "name": "Bryce Dessner",
+          "projects": 21,
+          "tracks": 79,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Scott Devendorf",
+          "projects": 17,
+          "tracks": 50,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Bryan Devendorf",
+          "projects": 17,
+          "tracks": 49,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Matt Berninger",
+          "projects": 15,
+          "tracks": 46,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Thomas Bartlett",
+          "projects": 8,
+          "tracks": 57,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Dave Nelson",
+          "projects": 5,
+          "tracks": 45,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Sharon Van Etten",
+          "projects": 5,
+          "tracks": 25,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Clarice Jensen",
+          "projects": 5,
+          "tracks": 21,
+          "genre": "Indie & Alternative"
+        }
+      ]
+    },
+    {
+      "era": "2017-2019 (Sleep Well Beast / Big Red Machine)",
+      "nodes": 101,
+      "edges": 2054,
+      "aaron_direct_collaborators": 100,
+      "communities": 3,
+      "top_edge_genres": {
+        "Indie & Alternative": 1957,
+        "Electronic & Ambient": 63,
+        "Pop": 34
+      },
+      "top_collaborators": [
+        {
+          "name": "Bryce Dessner",
+          "projects": 13,
+          "tracks": 52,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Bryan Devendorf",
+          "projects": 13,
+          "tracks": 51,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Justin Vernon",
+          "projects": 11,
+          "tracks": 22,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Lisa Hannigan",
+          "projects": 10,
+          "tracks": 22,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Scott Devendorf",
+          "projects": 9,
+          "tracks": 47,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Matt Berninger",
+          "projects": 9,
+          "tracks": 47,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Brad Cook",
+          "projects": 9,
+          "tracks": 12,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Jan St. Werner",
+          "projects": 8,
+          "tracks": 16,
+          "genre": "Indie & Alternative"
+        }
+      ]
+    },
+    {
+      "era": "2020-2026 (folklore / Pop & Film Scores)",
+      "nodes": 295,
+      "edges": 3609,
+      "aaron_direct_collaborators": 293,
+      "communities": 9,
+      "top_edge_genres": {
+        "Pop": 2010,
+        "Folk & Americana": 759,
+        "Country": 405,
+        "Indie & Alternative": 391,
+        "Classical & Score": 39
+      },
+      "top_collaborators": [
+        {
+          "name": "Bryce Dessner",
+          "projects": 32,
+          "tracks": 139,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "James McAlister",
+          "projects": 24,
+          "tracks": 112,
+          "genre": "Pop"
+        },
+        {
+          "name": "Ben Lanz",
+          "projects": 17,
+          "tracks": 49,
+          "genre": "Pop"
+        },
+        {
+          "name": "Bryan Devendorf",
+          "projects": 17,
+          "tracks": 40,
+          "genre": "Indie & Alternative"
+        },
+        {
+          "name": "Taylor Swift",
+          "projects": 16,
+          "tracks": 73,
+          "genre": "Pop"
+        },
+        {
+          "name": "Rob Moose",
+          "projects": 16,
+          "tracks": 54,
+          "genre": "Folk & Americana"
+        },
+        {
+          "name": "Justin Vernon",
+          "projects": 16,
+          "tracks": 50,
+          "genre": "Pop"
+        },
+        {
+          "name": "Thomas Bartlett",
+          "projects": 15,
+          "tracks": 61,
+          "genre": "Pop"
+        }
+      ]
+    }
+  ],
+  "top_bridges": [
+    {
+      "name": "Bryce Dessner",
+      "betweenness": 0.0777,
+      "degree": 255
+    },
+    {
+      "name": "Ben Lanz",
+      "betweenness": 0.0518,
+      "degree": 221
+    },
+    {
+      "name": "James McAlister",
+      "betweenness": 0.0462,
+      "degree": 205
+    },
+    {
+      "name": "Thomas Bartlett",
+      "betweenness": 0.0447,
+      "degree": 214
+    },
+    {
+      "name": "Justin Vernon",
+      "betweenness": 0.0337,
+      "degree": 176
+    },
+    {
+      "name": "Rob Moose",
+      "betweenness": 0.0191,
+      "degree": 126
+    },
+    {
+      "name": "Josh Kaufman",
+      "betweenness": 0.0125,
+      "degree": 116
+    },
+    {
+      "name": "Scott Devendorf",
+      "betweenness": 0.0099,
+      "degree": 131
+    },
+    {
+      "name": "Sharon Van Etten",
+      "betweenness": 0.0095,
+      "degree": 50
+    },
+    {
+      "name": "J. T. Bates",
+      "betweenness": 0.0091,
+      "degree": 102
+    },
+    {
+      "name": "Taylor Swift",
+      "betweenness": 0.009,
+      "degree": 109
+    },
+    {
+      "name": "Bryan Devendorf",
+      "betweenness": 0.0083,
+      "degree": 134
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# Raw local MusicBrainz API cache (~40 MB)
+data/mb_cache.sqlite
+data/*.sqlite*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS / Editor
+.DS_Store
+.vscode/
+.idea/

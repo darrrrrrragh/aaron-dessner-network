@@ -1,0 +1,677 @@
+artist_id,name,artist_type,country,is_aaron,is_core_band,raw_genres,macro_genres
+000b1990-4dd8-4835-abcd-bb6038c13ac7,Hayden,Person,CA,False,False,[],['Indie & Alternative']
+00136dd9-1047-4999-af1f-d709c5fa09f9,Andrew Watt,Person,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+0033a8bd-7ab8-4c31-8e78-79a65348cd91,Emil Chichonovski,Person,,False,False,[],['Pop']
+00930769-14e4-45cb-9b16-da47629ae956,Cormac Curran,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+009d07d8-2706-429d-a01c-851253ab973b,Guillaume Pirard,Person,,False,False,[],['Indie & Alternative']
+00d3025a-031b-4bb9-ba8a-efb96d8aa143,Dylan Jones,Person,US,False,False,[],['Uncategorized']
+017c2ef8-1c7a-4d12-9753-de07183475b2,Grace Kaiser,Unknown,,False,False,[],['Classical & Score']
+01979bc7-5160-4446-82cc-9a63e697ba2c,Bob Boilen,Person,US,False,False,[],['Indie & Alternative']
+01d3c51b-9b98-418a-8d8e-37f6fab59d8c,Sufjan Stevens,Person,US,False,False,"['indie folk', 'art pop', 'chamber pop', 'indietronica', 'singer-songwriter', 'chamber folk']","['Folk & Americana', 'Indie & Alternative']"
+01dad04c-c24f-4f2f-bc1e-42d682bb373a,Ian Thomas,Person,GB,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+033100d7-2630-439c-9e6a-13e9ef034816,Courtney Orlando,Person,US,False,False,[],['Classical & Score']
+04002369-3ef4-408f-9c1b-4992223e9125,Michael DeMark,Person,US,False,False,[],['Indie & Alternative']
+04df35d2-1e21-42e4-9a7a-f9b893f85302,Wolfram Koessel,Unknown,,False,False,[],['Indie & Alternative']
+060be8ed-bd5a-46d6-8660-6b61b19c2a62,Ethan Gruska,Person,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+07194ea8-904b-47dd-9405-3a959613dd91,Tim Carr,Person,US,False,False,[],['Uncategorized']
+08eca703-c7c5-4eff-a823-606f690fc65f,Brendan Davies,Person,,False,False,[],"['Folk & Americana', 'Pop']"
+0902b2ab-5494-4288-8759-88623094e393,Conrad Doucette,Person,,False,False,[],"['Indie & Alternative', 'Country']"
+0928f1f4-a4a1-4679-9f02-ef0c18ece590,Alex Sopp,Person,US,False,False,[],"['Indie & Alternative', 'Classical & Score']"
+0a18b7aa-b8b5-4810-b3c7-5d88e3a86fb9,D. James Goodwin,Person,US,False,False,[],"['Indie & Alternative', 'Country']"
+0aac8f64-e19c-4f9f-a18a-5f024da2777a,Scott Hutchison,Person,GB,False,False,[],"['Indie & Alternative', 'Pop']"
+0b137be1-00d6-48cf-9f45-29ee5425fb8f,Sean O’Brien,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+0b1e7651-ff88-4982-a767-e5759e29cb3b,Bill Kalinkos,Person,US,False,False,[],['Classical & Score']
+0b589948-2421-4081-996d-3ca5be4db831,Max Challis,Person,US,False,False,[],['Uncategorized']
+0b58be2e-0ef0-4b9f-be31-97b04e2d1350,Thomas Doherty,Person,GB,False,False,[],['Classical & Score']
+0b96e477-d80c-4224-ad71-82e3addee07a,Darren Vermaas,Person,,False,False,[],['Indie & Alternative']
+0bd50f70-4231-45d4-a182-de869102ac8e,St. Kitts String Ensemble,Group,,False,False,[],['Indie & Alternative']
+0cd5b977-7903-490a-805e-75c14c1383c3,Jon Shaw,Person,,False,False,[],"['Indie & Alternative', 'Country']"
+0d2a8664-be4f-4021-a2b7-ef49225921f2,Tim Miller,Person,,False,False,[],['Indie & Alternative']
+0e727955-7d30-4c45-a3d6-2be93149b0ff,Chloe Rowlands,Person,,False,False,[],"['Indie & Alternative', 'Pop']"
+0e9e8444-378a-4ac0-ab84-0a6707526f77,Josh Dion,Person,,False,False,[],['Uncategorized']
+0ea5a9b5-49a8-4f2d-a570-fdb26e9e17d0,David Spelman,Person,,False,False,[],['Indie & Alternative']
+0ece6fd9-6a25-4d78-82a2-971dfaeb1b18,Velvet Negroni,Person,US,False,False,[],"['Electronic & Ambient', 'Indie & Alternative']"
+0f04a68b-81ad-4fe8-9a75-b62f673f0cf6,Michael Blasky,Person,US,False,False,[],['Pop']
+0f1d5b01-8784-4870-9bd6-fa43178b9441,Justin Vernon,Person,US,False,False,['indie folk'],['Folk & Americana']
+0f33a7ce-c52f-42f8-8ae2-7719e08b3ab8,Andrew Janns,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+0f39d970-4469-4d96-b4bb-7cffb49aff4c,Charity Angél Dawson,Unknown,,False,False,[],['Uncategorized']
+0feaf782-c0bc-4c07-9907-cfed7a228fdd,Jordon Silva,Person,,False,False,[],['Uncategorized']
+109357f0-eb37-4672-9697-dca8c83a61b5,Maren Morris,Person,US,False,False,"['contemporary country', 'country', 'country pop', 'folk rock']",['Country']
+10c1df4e-0871-4ec0-bac6-96dc51823392,Kristopher Dyja,Person,,False,False,[],['Indie & Alternative']
+1155a7a9-a7b4-46ba-ba27-6b6c98be487e,Jack Antonoff,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+1156014f-cd24-4b2a-b507-dda8425add6d,Elly Condron,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+1174b084-89ec-47e1-9888-35301673f234,Robert Ames,Person,GB,False,False,[],"['Pop', 'Indie & Alternative']"
+129cb60b-f90e-4c9a-83ca-b8726bc40ea3,Agata Daraškaitė,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+12afb875-69ae-44e1-9bfa-e63480a379b7,Naeem Juwan,Person,,False,False,[],"['Indie & Alternative', 'Pop']"
+13418584-21f7-44d3-97d9-2f7687d4e141,Emilie Duch-Sauzeau,Person,,False,False,[],['Indie & Alternative']
+1363dc3d-00f1-4aef-9cde-67f4d3557e94,Cédric Bonnet,Person,,False,False,[],['Indie & Alternative']
+13681206-3932-4c57-bc69-8d9459aa5a5f,Eliza Oakes,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+14bc0713-ec84-47e3-8c9a-89705d664027,Yuki Numata Resnick,Person,US,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+150dcebd-f84a-4234-961d-37f904d24a52,Project Nim,Group,US,False,True,[],['Uncategorized']
+15688e35-c96d-4672-9cfc-e7335443b326,Jan St. Werner,Person,DE,False,False,[],"['Indie & Alternative', 'Pop']"
+15f3e626-f66d-42b0-8713-d54a4b394590,Beth Scott,Person,,False,False,[],['Uncategorized']
+1632bd66-c9de-4528-8f8b-bba457f6dad1,Nick Lloyd,Person,US,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+167083f8-3aaa-4177-9541-afea93de39a1,James McAlister,Person,US,False,False,[],"['Pop', 'Folk & Americana']"
+169a0820-7fac-4cca-a83f-cf589ad043e2,Edward Haber,Person,US,False,False,[],['Indie & Alternative']
+16a9b65f-2c0c-4109-868f-c9e26c8318c1,Andy Clausen,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+16cb4a74-225a-4262-a885-628083f12460,Mike McCready,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+16e6e77a-41cf-4480-a783-6884191ee351,Jon Beavis,Unknown,,False,False,[],['Indie & Alternative']
+16f6a10c-6939-4412-922e-b6638126cd1c,Simon Liddell,Person,GB,False,False,[],"['Indie & Alternative', 'Pop']"
+17be167a-fa24-4777-9744-986996b3c804,Grant Hutchison,Person,,False,False,[],"['Indie & Alternative', 'Pop']"
+183c098a-140f-4bc4-8722-1201c3777e25,Kyle Keegan,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+1890e726-4817-42f4-92e7-ca78bef6692a,Aaron Dessner,Person,US,True,False,[],"['Indie & Alternative', 'Pop']"
+18bb161d-a9c9-4dfe-8b79-0dc8b463f1bf,Teo Dench Garcia,Person,,False,False,[],['Pop']
+18d37a64-3e2b-44f6-99fa-31d87deb6829,Oleg Kondratenko,Person,MK,False,False,[],"['Pop', 'Folk & Americana']"
+18eb4767-8d5b-4843-95c8-199afb7cdebc,Kristiyan Evgeniev Chernev,Person,,False,False,[],['Pop']
+18f9fa06-6dc1-402f-8e78-d5f9cefa1cae,George Barton,Person,GB,False,False,[],"['Pop', 'Indie & Alternative']"
+19bf8c5e-560c-4d85-98fb-51eb5fdc6c5d,Ryan Olson,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+1b297889-9ab6-43ee-bd4a-2eed8579c6f2,Dubravka Zajkova,Person,,False,False,[],['Pop']
+1b75cdb6-4d61-4ff5-b699-28075b867b4c,Alan Moulder,Person,GB,False,False,[],"['Indie & Alternative', 'Pop']"
+1bbf31dc-dbc0-4a7a-bf3f-48bc665878e1,Local Natives,Group,US,False,False,"['indie rock', 'folk', 'freak folk', 'indie folk', 'indie pop', 'pop rock']","['Indie & Alternative', 'Folk & Americana']"
+1c18984a-1684-48e4-b113-ab7cc36b748f,Reid Jenkins,Person,US,False,False,[],"['Folk & Americana', 'Pop']"
+1c1dec9f-9358-4086-b97a-21436a98c665,Randy Merrill,Person,US,False,False,[],"['Pop', 'Folk & Americana']"
+1c5ba6f5-edf6-4940-9620-d06cc73d2eed,Erwan Castex,Person,,False,False,[],['Indie & Alternative']
+1cf01897-42d2-4c79-90ff-7e404ae92124,Christian Biegai,Person,DE,False,False,[],['Indie & Alternative']
+1d85f87a-845c-4909-b40d-50aef412a8da,Peter Mavrogeorgis,Person,,False,False,[],['Indie & Alternative']
+1e5cccb1-1460-4cd7-99f1-fa899b66f3f4,Brad Cook,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+1fb8a063-342b-4d55-9d30-6a9eec1fba62,Alberto Sewald,Person,US,False,False,[],['Uncategorized']
+1fd0ad4a-d307-4c5f-b1e5-f6e72fb4a5ba,Duffy,Person,US,False,False,[],['Uncategorized']
+1fd94d42-5e6a-46f2-84bf-9cc0be6c009f,Danny L Harle,Person,GB,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+20244d07-534f-4eff-b4d4-930878889970,Taylor Swift,Person,US,False,False,"['pop', 'country', 'country pop', 'singer-songwriter', 'pop rock', 'contemporary country']","['Pop', 'Country']"
+20336142-85de-4e11-a1fd-a6c815b4e583,Bryce Dessner,Person,US,False,False,[],"['Indie & Alternative', 'Classical & Score']"
+21a89505-10a9-4ac0-8388-833bc07b9f86,Laufey,Person,IS,False,False,"['jazz pop', 'singer-songwriter', 'bossa nova', 'jazz', 'vocal jazz']",['Folk & Americana']
+22ba00db-f132-4f3c-ab06-4ddaa4cc066b,Kenny Beats,Person,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+231d9912-9fcf-4aaf-8817-12d737ff858e,Mike Post,Person,,False,False,[],['Indie & Alternative']
+23600cc5-eea9-4b76-8abd-0669869e42e3,Miranda Sielaff,Person,US,False,False,[],['Indie & Alternative']
+23cf6afb-8f67-4fc1-b10c-86b181b589d9,Barbara Jean,Person,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+2422fe12-7ea0-4a19-b8c5-f9282e0a033c,Willem de Koch,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+24a43e36-0435-4f04-ae9a-d5d73e52d278,Ilsey,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+24f1ab88-3e5e-42b1-9cc9-16d5922c610b,William Bowery,Person,GB,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+25d5fb58-9642-4f2b-9a78-579df05bd3c4,Eva Bogoevska,Person,,False,False,[],['Pop']
+263bb6a5-c22e-4801-bda2-5ba99334b3c8,Sarah Whitney,Person,,False,False,[],['Indie & Alternative']
+2708b751-7317-454d-bda5-7ead99269364,Maryam Qudus,Person,US,False,False,[],"['Pop', 'Folk & Americana']"
+278e7b47-7b82-45e7-83a3-e538212d3486,Solomon Dorsey,Person,US,False,False,[],['Uncategorized']
+27daa602-f05c-4224-a780-968293b9542c,Rachel Baiman,Person,US,False,False,[],['Uncategorized']
+27e2aa03-6c92-4f69-a9ae-9fb6492449e1,David Chalmin,Person,FR,False,False,[],['Indie & Alternative']
+280fe9e9-1ce6-490d-96b8-6abd7cb57739,Eric Cha-Beach,Person,US,False,False,[],['Indie & Alternative']
+2820d9fb-7d5f-4bc9-b5de-0ec48985a9f1,Casey Kalmenson,Person,,False,False,[],['Pop']
+2829a22e-9626-4e8b-9eb8-abefc9cf56f4,John Burton,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+28bd4b6d-a66a-4356-a85a-96fbb283e834,Emma Landarrabilco,Person,,False,False,[],['Indie & Alternative']
+28f4bb72-3ff1-427d-8cff-236585327375,Emily Warren,Person,US,False,False,[],['Uncategorized']
+297110be-1177-4e14-8caa-66878e659c96,Sophie Mather,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+2a012db7-56cd-4671-8f77-cc01187d4514,Nat Wason,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+2a641ed5-6fb9-49ec-b108-d645543c2ecc,Eloisa‐Fleur Thom,Person,GB,False,False,[],"['Pop', 'Indie & Alternative']"
+2b58b0a7-a662-4d62-b6af-a49d53ca48dc,Mike Atkinson,Person,,False,False,[],['Indie & Alternative']
+2bd8101a-11c3-42d5-a9bd-6a3b26445f7e,Jon Bellion,Person,US,False,False,[],['Folk & Americana']
+2bdbfd4b-a9e8-4ea9-b340-7b2a24f1f868,Elisa Bergersen,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+2bf1575f-88f7-4df0-8f9d-28be403f1891,Ted Jensen,Person,US,False,False,[],['Uncategorized']
+2bfb3ae3-bc23-4ff9-9b5b-ffc8244e4fa7,Sterling Laws,Person,,False,False,[],['Uncategorized']
+2d7692e2-d21e-4e16-bdbc-3bdb96dffeb3,Louis Cato,Person,US,False,False,[],['Uncategorized']
+2da4799f-46a0-4306-bea7-593257aa3a4e,Patrick Dillett,Person,US,False,False,[],['Indie & Alternative']
+2e088ea8-b8f7-4df4-ac83-7024a50aabf1,Sam Amidon,Person,US,False,False,[],['Classical & Score']
+2e2afdb7-9a59-4cc1-8cfa-eeb66885acfb,Bozidar Pejic,Person,,False,False,[],['Pop']
+2e6c1bff-64eb-4c0a-9ea4-341d46b0a7c5,Iona Allan,Person,GB,False,False,[],"['Pop', 'Indie & Alternative']"
+2ec9f1ed-4f2b-4035-8628-d3fa4395480a,Bob DeMaa,Person,,False,False,[],['Folk & Americana']
+2f062373-7948-433b-bfdf-1e91079e578a,Nate Martinez,Person,,False,False,[],"['Indie & Alternative', 'Country']"
+2fbdf390-6b06-4a4d-a45b-de35dfa8d996,Anna de Bruin,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+2fecbad3-aa1f-47ef-863e-f5266ccff12b,Liz Huett,Person,US,False,False,[],"['Country', 'Pop']"
+30415593-f831-42a1-ba3f-fbaef1272815,Marcus Mumford,Person,GB,False,False,"['contemporary folk', 'folk rock', 'indie folk']",['Folk & Americana']
+30472576-08f4-4616-859b-9ed2eaefef12,Richard Brown,Person,US,False,False,[],['Pop']
+304d6298-11ea-4cae-a1a3-fc14b41346e4,Scott Chesak,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+307ac842-dd4d-4986-9a9f-d31c38731582,Gillian Pelkonen,Person,,False,False,[],"['Pop', 'Folk & Americana']"
+313367fe-1f76-4e87-ae35-c142f9451805,Nadia Sirota,Person,US,False,False,[],"['Indie & Alternative', 'Classical & Score']"
+317e8f3c-05c0-40a1-9c3a-517fb9e51d23,Jeremy Ylvisaker,Person,,False,False,[],"['Folk & Americana', 'Pop']"
+319aff4a-aa86-47b3-9843-e7d7817650cc,Martyn Heyne,Person,DE,False,False,[],['Indie & Alternative']
+320431a7-27b4-42cd-ad3d-b788f22414c3,Zahra Benyounes,Person,,False,False,[],"['Country', 'Pop']"
+3230e79d-0196-4a36-8a99-69118086d239,Brandon Bost,Person,US,False,False,[],"['Folk & Americana', 'Pop']"
+3248ed2d-bada-41b5-a7b6-ac88faa1f1ac,The Chicks,Group,US,False,False,[],"['Indie & Alternative', 'Pop']"
+32566388-fe9b-45a2-86f9-8d3ca3a5c66b,Eve Owen,Person,GB,False,False,[],"['Indie & Alternative', 'Pop']"
+3257dcfb-0b88-4efa-ae43-9b92a799a463,Dawn Landes,Person,US,False,False,[],"['Indie & Alternative', 'Country']"
+32e36336-8925-4ef0-8482-8c5a4d8b8c65,Marko Videnovikj,Person,,False,False,[],['Pop']
+33118d4b-cec1-4030-b37c-0e81fdf97dc8,LATIN MAFIA,Group,MX,False,False,[],"['Electronic & Ambient', 'Indie & Alternative']"
+33536bf1-f25d-42cd-b98b-497b1ee0ee69,Marcus Paquin,Person,CA,False,False,[],['Indie & Alternative']
+3363921c-9099-40af-93cc-1b15d0e46fc5,Gail Ann Dorsey,Person,US,False,False,[],['Indie & Alternative']
+33e1382e-c784-40d3-87be-29e8ce9efc03,Tim Hanseroth,Person,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+3484fb2e-723e-4e12-97a6-6be69aa7bd7d,Katia Labèque,Person,FR,False,False,[],['Indie & Alternative']
+35b11abc-2efa-4755-897f-8be4e8ef111f,Andrew Broder,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+3641b0f7-0f54-4946-9ce1-32dadd0d2c31,Shawn Conley,Person,US,False,False,[],['Classical & Score']
+36d68b12-fdd9-4217-b6ac-5bc0a90887d5,Paul LaMalfa,Person,GB,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+36de81e2-161f-4d97-9c16-382fb038135d,Tony Lake,Person,,False,False,[],"['Indie & Alternative', 'Pop']"
+3712a7a9-3100-45e0-87d7-fea90639a585,Josh Evans,Person,,False,False,[],"['Indie & Alternative', 'Pop']"
+38222c2c-7a9c-4ca5-9580-960fd72b77de,Paul Cott,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+38474ca4-a90f-4e40-9c57-6bd4165e9c57,Mike Meadows,Person,US,False,False,[],"['Pop', 'Country']"
+38831b6b-65d0-425d-8f76-5ff87326f25c,Naeem,Person,DE,False,False,[],"['Indie & Alternative', 'Pop']"
+38c2f745-d220-492d-a1f3-6dd5e5a78364,Diane Sorel,Person,,False,False,[],['Indie & Alternative']
+396a3dd5-5746-46dc-9440-e1b0b5a66a13,LNZNDRF,Group,US,False,False,[],['Indie & Alternative']
+3989597e-a59f-4ce9-a162-44f645d3ed60,Dan Oates,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+39baeee6-dc33-470e-a62d-099c89463590,John Loder,Person,GB,False,False,[],['Indie & Alternative']
+3a3d93fa-539e-4065-8cde-e553b1b97419,Gianluca Massimo,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+3b314c3d-9037-46ed-9ed3-391728243080,Kameron Biehl,Person,,False,False,[],['Indie & Alternative']
+3b9504e1-cfbb-4b81-9c20-6c40f5d55683,Eddy Dunlap,Person,US,False,False,[],['Pop']
+3bc9d6c1-4aaf-4369-86c1-765329643683,Will Maclellan,Person,,False,False,[],"['Country', 'Pop']"
+3bfc3182-c67e-47f3-9950-f3693ab37ed3,Justin Smith,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+3e108c34-bfee-474d-bacf-eb2f7e2e83ae,Jon Birdsong,Person,BE,False,False,[],['Indie & Alternative']
+3f14041e-7e12-4cbc-954f-c72b519feeba,Michael Riddleberger,Person,US,False,False,[],"['Pop', 'Indie & Alternative']"
+3f6e1477-03dc-4117-ac15-ec53b776e9a0,Josh Klinghoffer,Person,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+4274bd31-7306-4aaf-8a09-4186237f6668,Mikey Freedom Hart,Person,US,False,False,[],"['Pop', 'Indie & Alternative']"
+42aec870-1858-4883-abc2-ab94d4768188,Christopher Rowe,Person,,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+437a0e49-c6ae-42f6-a6c1-84f25ed366bc,Bon Iver,Group,US,False,False,"['indie folk', 'folk', 'folktronica', 'art pop', 'ambient pop', 'singer-songwriter']",['Folk & Americana']
+43b7a6c0-60e7-472f-a49f-d57c779e34c1,Rebekka Karijord,Person,,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+4452ab53-b9f8-4091-a6f9-1fab4161fe20,David Cossin,Person,US,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+4483380d-2d8f-4904-9733-df83bdd9805f,An-Lin Bardin,Person,,False,False,[],['Indie & Alternative']
+44b1e0d9-541b-4bb6-aed1-8b2e91dc72e4,"Ronald Long, Jr.",Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+4514b345-feb2-4a4a-b785-77bd8d31c19c,Chris Messina,Person,,False,False,[],"['Indie & Alternative', 'Pop']"
+45bcab04-fb84-4744-a729-7e795fb9e943,Nathan Phillips,Person,US,False,False,[],['Uncategorized']
+460443ab-aae3-4d3f-a326-1f28f4dd0ff3,George Murphy,Person,GB,False,False,[],"['Indie & Alternative', 'Pop']"
+463bbbdd-3365-400a-a4a9-bee77cb8ac55,Benjamin Rice,Person,US,False,False,[],"['Indie & Alternative', 'Electronic & Ambient']"
+46e2c2bc-92d2-406a-805f-fee2bc612313,Madison Cunningham,Person,US,False,False,[],['Uncategorized']
+46f527c7-874c-48f6-a9a9-0535e00829d7,Michael Matta,Person,,False,False,[],['Pop']
+4738a61c-4002-4523-a39d-655f7cfa8bb8,Jon Salter,Person,US,False,False,[],"['Country', 'Indie & Alternative']"
+47c9f584-a868-49c1-9f8e-03e41eb4738f,Abi Hyde-Smith,Person,GB,False,False,[],"['Pop', 'Indie & Alternative']"
+47d06461-e29b-4f0c-a66c-1d1ae1ee36eb,Andrew Barr,Person,CA,False,False,[],"['Pop', 'Folk & Americana']"
+47e16fd2-452c-440f-9bb5-78be55ab0e13,David Nelson,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+47f3b634-a476-4ca7-930b-5ff9f46b133a,London Contemporary Orchestra,Orchestra,GB,False,False,[],"['Classical & Score', 'Pop']"
+488e1ce0-8be4-4c77-b023-8097b7994409,Clarice Jensen,Person,US,False,False,[],"['Folk & Americana', 'Pop']"
+489baea2-e45c-498b-a319-8797cbab9392,Michael Lewis,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+48a6f7c7-9961-4664-904c-cb797dbc748a,Arianna Tessier,Unknown,,False,False,[],['Indie & Alternative']
+48b2f95c-7a41-48a9-bda6-17377fd29fc1,Carrie K,Person,US,False,False,[],['Uncategorized']
+49175cb8-7bfc-4cb1-b05d-31ced1cf5823,Kevin Seal,Person,US,False,False,[],['Uncategorized']
+4a489c2e-1583-4342-9a5e-f6bff88d3a62,Christopher McDonald,Person,US,False,False,[],['Indie & Alternative']
+4ae429fe-735c-4968-8253-a591421b1bd0,girl in red,Person,NO,False,False,"['dream pop', 'indie rock', 'bedroom pop', 'indie pop', 'lo-fi', 'alternative rock']","['Indie & Alternative', 'Pop']"
+4bdb677a-6f56-4569-9339-ed174a8652cc,Annie Nero,Person,US,False,False,[],"['Indie & Alternative', 'Country']"
+4c573ae1-ba05-4a38-bcf5-5ffa2abdacb4,Francis Starlite,Person,US,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+4d39e685-a10e-4805-9882-eb21a837489f,Alex Ridha,Person,DE,False,False,[],"['Indie & Alternative', 'Pop']"
+4d77e010-5855-40b4-9047-f209a07fcc86,David Hart,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+4df06cc9-e042-4cfd-b660-87418fa61d5a,George Sautour,Person,,False,False,[],['Indie & Alternative']
+4ef559b5-fb04-4d4c-8f84-456a17702d11,Tatjana Kocharova,Person,,False,False,[],['Pop']
+4f510aec-5c1b-4c99-a086-762c9040ff4d,Emily Lazar,Person,US,False,False,[],['Folk & Americana']
+4f778680-f232-41c6-81c2-feaf4a5f0602,Grégoire Dubruel,Person,FR,False,False,[],['Indie & Alternative']
+4f924d2f-9613-4a1f-afd7-90c1dfb96668,Marco Sonzini,Person,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+4fd579ed-e087-40d2-9454-40c88b97a669,Metodija Gjorgjiev,Person,,False,False,[],['Pop']
+500622d9-98c2-4820-bfbd-c9a5f0ff5f53,Jacob Braun,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+5116aefc-d538-4aef-8b4c-e6775a0bb4e6,Mike Monseur,Person,US,False,False,[],"['Country', 'Indie & Alternative']"
+516cef4d-0718-4007-9939-f9b38af3f784,Fall Out Boy,Group,US,False,False,"['pop punk', 'alternative rock', 'pop rock', 'emo pop', 'electropop', 'emo']","['Indie & Alternative', 'Pop']"
+52d9c6a4-40ef-42ef-86a1-8e07cb4e0de1,Dave Bayley,Person,GB,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+5322fd7c-be47-479f-ba56-b6f13a17b6c6,Complete Mountain Almanac,Group,,False,True,[],"['Indie & Alternative', 'Folk & Americana']"
+5334edc0-5faf-4ca5-b1df-000de3e1f752,St. Vincent,Person,US,False,False,[],['Indie & Alternative']
+534dda3c-b73f-408b-8889-bd68eae84df6,Ben Howard,Person,GB,False,False,"['folk', 'indie folk', 'indie rock', 'alternative rock', 'folk rock', 'rock']","['Folk & Americana', 'Indie & Alternative']"
+5355a750-f26a-4d5c-bd3e-80ee80063b96,Martin Dimitrov,Person,,False,False,[],['Pop']
+53bc1ac0-c0e1-4209-8699-0ffb5e7b3c39,Carin Besser,Person,,False,False,[],['Indie & Alternative']
+5409f6e3-5611-4c7b-a4d6-5376f0f19aa3,Jannick Frampton,Person,US,False,False,[],"['Folk & Americana', 'Pop']"
+55764237-efac-40e9-9392-665a35f22832,Miryam Solomon,Person,GB,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+55a8b485-1cbf-47ee-ae15-d106200fafe8,Meshell Ndegeocello,Person,US,False,False,[],['Uncategorized']
+55bc4f18-884f-43d4-8886-ebb27d527852,Oliver Hill,Person,,False,False,[],['Uncategorized']
+563abe5e-06b1-430d-99d4-7abf981c6e5a,Patrick Stump,Person,US,False,False,[],"['Pop', 'Country']"
+56ab5201-2470-41a7-8a81-5be5876e1502,Joe LaPorta,Person,US,False,False,[],"['Folk & Americana', 'Pop']"
+56f684c4-b5cf-4eee-b6fe-8f06fb7de9b0,Greg Giorgio,Person,,False,False,[],"['Indie & Alternative', 'Electronic & Ambient']"
+57574010-31a9-404c-86c0-079942dd4a01,Jesse Snider,Person,US,False,False,[],"['Pop', 'Indie & Alternative']"
+57f89cad-d2ef-48df-9119-8287b106716a,Glen Hansard,Person,IE,False,False,[],['Classical & Score']
+58433f65-12c0-42e2-a94d-16c22cdb5dd3,Josh Kaufman,Person,US,False,False,[],"['Indie & Alternative', 'Country']"
+58e235fc-f6ea-4614-9ed4-9855a5665ae1,Bleachers,Group,US,False,False,"['alternative rock', 'indie rock', 'rock']",['Indie & Alternative']
+5915424d-6128-48aa-a309-5416c863261c,Hideaki Aomori,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+5968d0be-6fb6-4b71-b6cc-d322c30893d1,Vance Powell,Person,US,False,False,[],"['Country', 'Pop']"
+59811888-cdc0-4d63-914c-be8b6641dbf6,Doug Keith,Person,,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+5a2e9cd3-010a-4aae-9f83-629253284202,Sharon Van Etten,Person,US,False,False,"['folk', 'singer-songwriter', 'country folk', 'folk rock', 'indie folk', 'indie rock']",['Folk & Americana']
+5ae6d9e2-5069-4a75-a80f-a0a2b0c37917,Marjorie Finlay,Person,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+5bdea4c6-9c74-49a1-b8b9-8af659e7bef9,David Harrington,Person,US,False,False,[],['Classical & Score']
+5c154bf5-45df-4d2b-acd2-7f8ea367a3e5,Ray Rizzo,Person,,False,False,[],"['Indie & Alternative', 'Country']"
+5cc3ab3c-1c94-4223-9d9e-1e6fca27ab03,Brandon Bell,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+5d1f65c0-931c-4760-97f2-3e88cb131013,Benjamin Lenz,Person,DE,False,False,[],"['Pop', 'Folk & Americana']"
+5d2d3e6d-308d-4e91-920d-111654c7dab4,Jimmy Robertson,Person,,False,False,[],"['Indie & Alternative', 'Pop']"
+5dbbf7f1-02e0-4a68-97e2-1929668e3cae,Rich Hinman,Person,US,False,False,[],['Uncategorized']
+5edac28a-e11c-4b95-bc60-f3932c0be4a0,Charlotte Juillard,Person,FR,False,False,[],['Indie & Alternative']
+5ee77ac3-dd5e-4ead-9025-a79a2f1f3c55,Pauline Hauswirth,Person,,False,False,[],['Indie & Alternative']
+5f556220-76ed-4278-ae61-880f4711dc73,Joel Hamburger,Person,,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+5f58d7f0-ddd2-4cf9-8462-7b4580c02474,Pete Min,Person,US,False,False,[],['Pop']
+5f71d84d-c180-479a-9f55-acca4df7dbff,Amelia Lukas,Person,US,False,False,[],['Classical & Score']
+5fee3020-513b-48c2-b1f7-4681b01db0c6,Florence + the Machine,Group,GB,False,False,"['indie rock', 'indie pop', 'art pop', 'alternative rock', 'pop', 'pop rock']",['Indie & Alternative']
+5ff6f6eb-31ad-4903-a3c3-4c9283fcde8b,Rosanne Cash,Person,US,False,False,[],['Indie & Alternative']
+60212905-02a1-4b05-a09b-c12dc85c50e7,Sō Percussion,Group,US,False,False,[],['Indie & Alternative']
+60e28414-4c49-4fba-9a48-e35fa3775e96,Thom Kozumplik,Person,US,False,False,[],['Indie & Alternative']
+611cb5a3-42cd-4aef-98e6-5749b88bf63a,James Krivchenia,Person,,False,False,[],"['Pop', 'Folk & Americana']"
+61fdcdbe-4253-4e62-980e-56bd18d20249,Patrick Stolley,Person,US,False,False,[],['Indie & Alternative']
+621f4bfc-4b6c-4b62-a41a-f5c3907baca5,Brady Stablein,Unknown,,False,False,[],['Classical & Score']
+6294a19d-648e-4ee0-83c3-52266ca8b507,KiKi Layne,Person,US,False,False,[],['Classical & Score']
+62c647d4-a6e0-4e52-a0ee-de0be655ff01,Ryan Smith,Person,US,False,False,[],"['Indie & Alternative', 'Country']"
+62c80a8f-9589-436e-b04f-f2cfa539ba97,Ted Dwane,Person,GB,False,False,[],"['Folk & Americana', 'Pop']"
+63915bda-ceb2-444b-a790-f82ad620e80f,Ariadna Teyssier,Person,,False,False,[],['Indie & Alternative']
+64aacf2b-7f49-4fda-9133-5f94e4717113,Marc Meeuwissen,Person,BE,False,False,[],['Indie & Alternative']
+64b4d981-3016-4bbd-974f-480b1497919f,Nathalie Dessner,Person,,False,False,[],['Indie & Alternative']
+64e47e60-137a-4520-8105-e18dc24be91a,Sydney Dance Company,Group,AU,False,False,[],['Indie & Alternative']
+6565d8d7-b03f-48e3-88d4-e539a41ee504,Elsa Hackett,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+658ba228-607c-4585-b6c2-b794941f2bcb,Mike Mills,Person,US,False,False,[],['Indie & Alternative']
+6598e653-0d4e-4492-a518-453f575e4d31,James Leggeng,Person,,False,False,[],['Indie & Alternative']
+6622a50e-5206-44d0-9ad5-96047a726dcf,Max Martin,Person,SE,False,False,[],['Pop']
+664c3e0e-42d8-48c1-b209-1efca19c0325,The National,Group,US,False,True,"['indie rock', 'alternative rock', 'chamber pop', 'post-punk revival', 'americana', 'rock']",['Indie & Alternative']
+66f7cd47-1257-4766-882b-9e4fc83af1d7,Anna Kondratenko,Unknown,,False,False,[],['Pop']
+670204bf-6468-427b-a8db-e362b355e802,Katie Hyun,Person,US,False,False,[],['Indie & Alternative']
+6757d72a-3ac9-4ccb-b69b-39f691477180,Big Red Machine,Group,US,False,True,"['experimental', 'folktronica', 'indie folk', 'indie pop', 'post-rock']","['Folk & Americana', 'Indie & Alternative']"
+676b5f62-b904-4c7a-ab13-6d0562114cb1,Deep Throat Choir,Choir,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+67fd16f5-e33e-4b4a-a063-5cac00b87873,Brandon Reid,Person,,False,False,[],"['Indie & Alternative', 'Pop']"
+696abd57-61d7-4fa1-b7ce-778bb8c48825,Gabriel Eli,Person,US,False,False,[],['Uncategorized']
+69f40c99-86ed-4975-879c-4eba9d5c7e91,Claire Bryant,Person,US,False,False,[],['Indie & Alternative']
+6a625008-bc22-414e-bc5c-2eddee58a1f7,Maaike van der Linde,Person,NL,False,False,[],['Indie & Alternative']
+6bbfe06e-1860-4c36-9331-703b78ca7e18,Fame’s Studio Orchestra,Orchestra,MK,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+6bedcef0-4721-44be-b625-af2234be3b44,Charley Drayton,Person,US,False,False,[],['Uncategorized']
+6cec8477-829d-4008-91bd-3fdcbebe7901,Steve Fallone,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+6cef0c0a-cb14-4d75-9cae-b55ae1a910bb,Guy Button,Person,GB,False,False,[],"['Country', 'Pop']"
+6d394418-a565-4c16-9dec-f5a89e213cde,Owen Pallett,Person,CA,False,False,[],['Indie & Alternative']
+6d9b0910-b22b-43e0-8b07-1b0e1efaab53,Morgan Paros,Person,,False,False,[],['Pop']
+6dd4c113-8183-48f3-b2eb-d1d1542ecd3b,Eduardo de La Paz,Person,GB,False,False,[],"['Indie & Alternative', 'Pop']"
+6de4748d-839c-45b0-a964-7f1d3e4cd08e,Brian Snow,Person,US,False,False,[],"['Indie & Alternative', 'Classical & Score']"
+6e34fdf9-d4a4-42da-9a38-265048034f93,John Rooney,Person,US,False,False,[],"['Pop', 'Folk & Americana']"
+6e6bb7ee-2df1-4402-bcae-d26884eafd81,Evan Smith,Person,US,False,False,[],"['Pop', 'Indie & Alternative']"
+6e97618e-410a-49f5-b50a-4a8a54c08694,Joe Russo,Person,US,False,False,[],"['Country', 'Pop']"
+6ee080ea-5c08-4dd2-b53f-b38faf70d647,Matt McCaughan,Person,US,False,False,[],['Uncategorized']
+6f3cde28-20b4-4a98-ad46-134ae0ff7d58,Milan Roksandic,Person,,False,False,[],['Pop']
+6feb9805-ad1f-41fd-ac41-d1fae5bbc7cc,Zoe Matthews,Person,,False,False,[],"['Country', 'Pop']"
+700b0a0c-9c3b-44b3-8de4-51c1a5f4b2e1,Andrew Sarlo,Person,US,False,False,[],"['Electronic & Ambient', 'Indie & Alternative']"
+7060afe9-e8ea-44d2-ad16-95b42c57ec7a,Scott Devendorf,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+70c84ed7-68e8-4170-9fd6-084f0da51d0f,Michael Ilbert,Person,,False,False,[],['Pop']
+710633f7-33e3-4726-bdd0-91b9e93a9262,Laura Moody,Person,GB,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+7128cb3b-2d6d-45c7-90bc-363239553c8c,Tim Albright,Person,US,False,False,[],['Indie & Alternative']
+7138147f-3d17-48e4-a5b0-99125e5ae190,Andi Toma,Person,DE,False,False,[],"['Indie & Alternative', 'Electronic & Ambient']"
+71586eda-0445-40bc-90e2-3ed68804fd2c,Andrew Boulianne,Person,,False,False,[],['Pop']
+71a94ed8-03cc-459a-bd35-a081ca88a402,Dirty Projectors,Group,US,False,False,[],"['Indie & Alternative', 'Pop']"
+71d58182-aa37-4c04-b21a-efe46ea0f221,Chris Stapleton,Person,US,False,False,"['country', 'bluegrass', 'outlaw country', 'singer-songwriter', 'southern rock']","['Country', 'Folk & Americana']"
+71e461e7-05a8-43e8-930a-beeb4cdd69bc,Natalie Klouda,Person,GB,False,False,[],"['Country', 'Pop']"
+7252b184-68da-43b3-8030-025c72a980ea,Stuart Bogie,Person,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+72e76ddd-c2b1-4fb1-9fe9-35ece7ec9bcf,Hayden Silas Anhedönia,Person,US,False,False,[],['Indie & Alternative']
+72f22f25-e91c-4c5b-bb25-730f9c5454d5,John Horne,Person,,False,False,[],['Indie & Alternative']
+73203a66-2feb-4af2-a627-364268cfb2f2,Kevin Wait,Person,,False,False,[],['Indie & Alternative']
+737e622a-6d88-4b1e-8a42-0b90e3745a88,Luisa Gerstein,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+73ad4fa6-b1c8-4e0a-ab2c-efe9a7353090,Jessica Dessner,Person,US,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+73e0fc8c-f0a0-446e-9cba-88e8bc9713cb,Emily Holland,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+74468251-94c0-41ed-9a02-8c5b54364ff8,Colin Webster,Person,GB,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+745693c8-0aa7-4cbf-a9dc-c46d34d49974,Nicholas Bootiman,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+7460b384-5309-40bb-bb32-f1f5c4e1b5da,Gosha Usov,Person,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+7487408e-0616-496c-91b2-b109a39f7550,Mark Bowen,Person,,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+749ce5a3-49db-44f6-9a64-7943c7e629a4,Laura Beck,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+74a15a32-47c7-48a8-845c-ebb62367e245,Colin Croom,Person,,False,False,[],['Uncategorized']
+74bb8263-4485-426d-8c6e-3908d9769934,Greg Calbi,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+7610a7b2-0bf7-4866-b314-47baa60079d1,Derek Garten,Person,US,False,False,[],"['Country', 'Pop']"
+7619f410-f020-4e64-8e3e-55b00dee15c9,Jasmina Dragomanska,Person,,False,False,[],['Pop']
+7687e99c-0e30-4d75-9420-2764a02a6842,Greg Chudzik,Person,,False,False,[],['Indie & Alternative']
+7726c6eb-affc-4bba-b0e0-0eb1e930631c,Robert Orton,Person,GB,False,False,[],"['Indie & Alternative', 'Pop']"
+772c5fb3-34f2-4a6a-9fa2-543c72a9af81,Serena McKinney,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+775a1720-666d-4cf8-8719-fae841b30fcc,Kevin Suggs,Person,US,False,False,[],['Indie & Alternative']
+784298dc-2677-4b59-97cf-1dd0c4e1c415,Rob Burger,Person,US,False,False,[],"['Indie & Alternative', 'Country']"
+7905f974-c899-4112-a029-a2789f1d2df8,Buddy Ross,Person,US,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+794dbc7c-bd95-41bb-b8ba-b1e831f8b5d2,Clifton Harrison,Person,,False,False,[],"['Country', 'Pop']"
+799fb775-56ac-4779-9ead-6a36c890f5f9,Matt Menefee,Person,,False,False,[],['Folk & Americana']
+7a2da2e5-2e36-4366-94c3-478bc4c65661,Annaliesa Place,Person,US,False,False,[],['Classical & Score']
+7a9c3d40-0eab-4271-b8ac-32a2f050dc35,Winnie Raeder,Person,DK,False,False,[],"['Electronic & Ambient', 'Indie & Alternative']"
+7b8c3b02-6088-4d02-b730-e4a6b7c473f2,Kelvin Harrison Jr.,Person,US,False,False,[],['Classical & Score']
+7bdbc6a6-5baf-4fa8-a342-0a655e606ed7,Joe Caldwell,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+7d43edbe-3cc3-42df-82ae-ef851a077229,Fana Spirkoska,Person,,False,False,[],['Pop']
+7d5b2add-b617-41ea-a2b9-f111d768f07b,John Miller,Person,US,False,False,[],['Uncategorized']
+7d87d6ba-2bec-4515-90b7-7536654f4c79,Mina Tindle,Person,FR,False,False,[],"['Indie & Alternative', 'Pop']"
+7e11f2ee-e8f7-44c8-aa41-b5420a9ca32e,Elle Puckett,Person,US,False,False,[],['Uncategorized']
+7e3c0d13-e067-43f8-8c47-a23d8a60f7a1,Michael Atkinson,Person,US,False,False,[],['Indie & Alternative']
+7e850ee6-61d9-4ce2-9d75-c5a730319eb4,Dani Perez,Person,,False,False,[],"['Pop', 'Folk & Americana']"
+7e8f068f-a004-4c57-93c5-0e5f59d0e9d5,Beth Meyers,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+7efa9e90-476a-4574-bc14-cd9c0260e524,Vinnie Ferra,Person,US,False,False,[],['Pop']
+7f1f63d6-27bc-40f0-b454-e95b93a3a632,Konrad Snyder,Person,,False,False,[],['Uncategorized']
+7f427057-add4-4071-a762-f155e68ef44e,Andrea Lee,Person,,False,False,[],['Indie & Alternative']
+7f830e08-4471-4148-9d99-d8a6054c5b4a,Joey Miller,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+7fd4ddbb-5769-4278-b1cb-5fd0c4e3bc31,Jane Bakevski,Person,,False,False,[],['Pop']
+8073e680-1547-4f7d-9965-aa524a510186,Steve Pearce,Person,GB,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+80f5a5fc-c074-4e3a-841b-8ae1190b8044,Sean Sroka,Person,,False,False,[],"['Indie & Alternative', 'Pop']"
+8176e5ce-5d76-4ec0-a455-6c5fd5af4ae6,Jon Shaw,Person,,False,False,[],"['Indie & Alternative', 'Country']"
+81cc7405-b85c-41e6-ab63-db0f50dcf44f,Robert Sellens,Person,GB,False,False,[],"['Country', 'Pop']"
+82315599-2215-4c3e-a36f-87be58d06ec0,J Mascis,Person,US,False,False,"['indie rock', 'singer-songwriter']","['Indie & Alternative', 'Folk & Americana']"
+82738a79-cb8c-4eb9-8fc3-922611a15aec,Natasha Humphries,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+8336fa9e-6148-4266-ab60-d8760a99d07f,Dave Brown,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+83498359-6625-409c-b41e-46f4229671c7,Camilla Staveley-Taylor,Person,GB,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+835e030d-2649-4134-99bd-f228fea4db8d,Laura Sisk,Person,,False,False,[],"['Pop', 'Folk & Americana']"
+8389ff77-a7a4-4ba4-bf1b-17ded47d41a1,Suki Waterhouse,Person,GB,False,False,"['indie pop', 'pop rock', 'singer-songwriter', 'alternative country', 'alternative pop', 'chamber pop']","['Indie & Alternative', 'Pop']"
+84212e42-f154-4dbd-becd-8ddd7549b6ee,Zem Audu,Person,US,False,False,[],"['Pop', 'Indie & Alternative']"
+8438bb2d-4cdc-4080-9975-37285dc2665f,Cooper Cowgill,Unknown,,False,False,[],['Pop']
+850bca0c-1c50-48a8-8c79-8491202f7523,Bridget Kibbey,Person,,False,False,[],['Indie & Alternative']
+8572401c-ce54-4db1-bed1-9eaab76c7c05,Padma Newsome,Person,AU,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+85ab91d9-21fe-48a8-8dfc-1e1125680ecc,Riley Mulherkar,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+85de81eb-23d1-4536-b757-e0dda9c57129,Este Haim,Person,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+8604840a-52ce-4df1-a17c-ea418a88dacb,Aleksandar Tasevski,Person,,False,False,[],['Pop']
+860e4e72-61ac-4258-8b4a-4638b825f8d9,Stu Tenold,Person,,False,False,[],['Indie & Alternative']
+8611d638-9d9a-40c0-94fe-f88bf39df4cb,Katy Young,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+8637bb6d-f259-472b-8d9a-03772d351e0d,Paul Heck,Person,,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+86502814-c7d8-479c-9863-ba93bdc3529e,Enda Walsh,Person,,False,False,[],['Pop']
+8713a3dd-9ea1-4216-8342-a41ecdb8ede9,Marine Gandon,Person,FR,False,False,[],['Indie & Alternative']
+874ce122-ca6f-45cb-a7b8-c798cf02b718,Bob Ludwig,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+884e1bd7-9784-422d-9a9b-e396a0c3447d,Benachir Boukhatem,Person,,False,False,[],['Indie & Alternative']
+885e95e7-e68c-48b8-88cb-e3871756dd91,Nicole Stokes,Person,,False,False,[],"['Country', 'Pop']"
+88798869-338b-418e-9c47-97365444b734,Florence Welch,Person,GB,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+88e7a7fe-c226-4f93-8185-2ce42077a0f0,Eric Slick,Person,US,False,False,[],"['Country', 'Pop']"
+8ab64ebd-200e-47af-a3fc-92540e186214,Gigi Perez,Person,US,False,False,"['indie folk', 'indie pop']","['Folk & Americana', 'Indie & Alternative']"
+8b461a95-7b08-4a19-a5d2-a33e3cff83ec,Hugh Pool,Person,US,False,False,[],['Indie & Alternative']
+8b62b068-892b-4d7b-8ffc-c9901c737740,Brian O’Kane,Person,IE,False,False,[],"['Pop', 'Indie & Alternative']"
+8b7c5e7d-4ef9-4d46-9e91-aa2c2c3c3dab,Matt Hall,Person,GB,False,False,[],['Uncategorized']
+8c6ce9c3-8261-4703-ac7c-412a63f3f314,Baxter Ellard,Person,,False,False,[],['Uncategorized']
+8cb2b8cd-34e5-4197-8a51-7eaf795b65c1,John Hanes,Person,US,False,False,[],"['Folk & Americana', 'Pop']"
+8cbe7c9c-c829-46fc-97ef-08f01b8ea53a,Bryce Bordone,Person,,False,False,[],"['Pop', 'Folk & Americana']"
+8d096164-4fa0-49df-b0a0-3ade457a7377,Nicolas Vernhes,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+8d0d65cf-3d01-4110-bf36-7e1aa27b68f2,Lisa Hannigan,Person,IE,False,False,"['folk', 'indie folk', 'pop', 'singer-songwriter']","['Folk & Americana', 'Pop']"
+8d66bfdc-c6b4-483c-8c4c-657b2922602d,Katarina Pavlovic,Person,,False,False,[],['Pop']
+8da91c51-73a5-4739-95a8-82bf43f44077,Elizabeth Myers,Unknown,,False,False,[],['Indie & Alternative']
+8dc04252-f886-46a2-b1f0-9866b76b8625,Robin Pecknold,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+8dc08b1f-e393-4f85-a5dd-300f7693a8b8,James Blake,Person,GB,False,False,[],"['Electronic & Ambient', 'Indie & Alternative']"
+8dce9ad6-9415-4373-9747-dcac5ef43aef,Leo Abrahams,Person,GB,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+8e25c08c-ebb1-4a26-8cf2-880e4d740819,CJ Camerieri,Person,US,False,False,[],"['Indie & Alternative', 'Classical & Score']"
+8f0a3cd7-7f2f-4b4c-b2fd-9e5c610dfb29,Andrea Spirova,Person,,False,False,[],['Pop']
+8fdf222c-9ee8-41a8-9714-fac5f4deb9df,Mads Christian Brauer,Person,,False,False,[],['Indie & Alternative']
+90321b12-9fee-40b2-8e9a-94c628f2d774,Arone Dyer,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+905a8f9b-03dc-4f47-b9bb-ecce7ea13ab1,Michael Stipe,Person,US,False,False,[],"['Indie & Alternative', 'Electronic & Ambient']"
+9074ba02-319a-4882-bdea-5a1e7d280ac9,Hannah Georgas,Person,CA,False,False,[],"['Indie & Alternative', 'Pop']"
+90e52933-73e3-499a-b48a-682ae21b202a,Darrell Thorp,Person,US,False,False,[],['Folk & Americana']
+9140d062-a40f-4611-8643-9665a23cb780,yMusic,Group,US,False,False,[],['Classical & Score']
+9176a798-d18b-4100-81c6-5b519f1dedb4,Elle Pluckett,Person,,False,False,[],['Pop']
+91e4a2f7-b787-4076-889a-301bbda35a26,Julian Bunetta,Person,US,False,False,[],['Pop']
+93010a33-a984-4850-8046-b5f7952375b9,Jason Slota,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+936158d3-1eb4-4f11-aa67-8d2b07688d62,Lauren Marquez,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+938b5ded-306d-4fa6-bf24-4fa23a93b35b,Marija Mihajlovska,Person,,False,False,[],['Pop']
+939dc20f-1f19-4ed4-9f3f-4a2e87581ebd,Ross Turner,Person,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+95d769fa-4f2e-41d7-a826-862ce53d8eb0,Jeremy Thal,Person,,False,False,[],['Indie & Alternative']
+967dac84-3901-40f4-a9ed-aeab6e8614cb,Walter Martin,Person,,False,False,[],['Indie & Alternative']
+96855c21-b832-4366-ba12-0d2330c36a86,Phoebe Bridgers,Person,US,False,False,"['singer-songwriter', 'indie folk', 'indie rock', 'folk', 'chamber pop', 'contemporary folk']","['Folk & Americana', 'Indie & Alternative']"
+974a5685-9cf9-48cd-bbeb-b3d78022335f,Hana Paljoshi,Person,,False,False,[],['Pop']
+975a4f84-7446-402a-9a40-ba6300252334,Joe Westerlund,Person,US,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+97e86c7d-3cac-4644-8474-d67a9b461a53,Anna Ovsyanikova,Person,,False,False,[],"['Country', 'Pop']"
+9801cfdc-6f2e-45dd-92d0-44fef7d59aae,Misty Boyce,Person,,False,False,[],['Uncategorized']
+981e084f-125f-4fa0-9c1a-5a4cc47b2a6a,India Bourne,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+985c709c-7771-4de3-9024-7bda29ebe3f9,Norah Jones,Person,US,False,False,[],['Uncategorized']
+987d0ba3-afe1-4333-9aef-880789cf921d,Renaud Guy-Rousseau,Person,FR,False,False,[],['Indie & Alternative']
+991813f5-27c6-4ff3-88dd-90e750dad545,Matt Berninger,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+99ded9bf-9929-4d6e-aa77-c8593e914632,Michael Deano,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+9a1c0b03-7eb9-41bd-92e1-015ae276a0c8,Mike Noyce,Person,,False,False,[],"['Electronic & Ambient', 'Indie & Alternative']"
+9a49617f-c63e-437e-8609-eece2c378576,Alex Kroh,Person,,False,False,[],['Indie & Alternative']
+9ac29ce8-73a0-4d15-8ae7-9d3ab65071e1,Australian String Quartet,Group,AU,False,False,[],['Indie & Alternative']
+9ac7d078-8db9-4ddb-830a-e2663fe1d1d1,Stephanie Edmundson,Person,,False,False,[],"['Country', 'Pop']"
+9af54d77-5013-4b08-b8fb-1a1ad3d0acb0,Andy Monaghan,Person,,False,False,[],"['Indie & Alternative', 'Pop']"
+9ca677d5-c2f5-47d5-97ff-68a656e9e488,Nicole Crespo O’Donoghue,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+9d221de5-b52e-42ba-b786-e5c10626ccbf,Steve Hassett,Person,,False,False,[],"['Indie & Alternative', 'Pop']"
+9d249659-cff1-4203-a456-e57d54c84702,Ruairi O’Flaherty,Person,,False,False,[],['Uncategorized']
+9de60f83-9fa2-4415-bcb0-7701385edb6e,Alex Hamlin,Person,,False,False,[],['Indie & Alternative']
+9e75fbe4-0196-40f5-b56b-0026310974ae,Stef van Alsenoy,Person,BE,False,False,[],['Indie & Alternative']
+9ea85ce6-ea44-4ab0-ad72-1254ec5482ac,Reinoud Ford,Person,GB,False,False,[],"['Pop', 'Indie & Alternative']"
+9f41d3cd-5fe4-4144-b658-b00c557f0441,Anaïs Mitchell,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+9fd5bcf4-b773-403a-90b2-60457d6e162b,Zach Szydlo,Person,,False,False,[],"['Folk & Americana', 'Pop']"
+a0248fd8-3dd1-43e7-8235-394ee92c14cc,Solomonophonic,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+a0a69deb-1968-4252-87bb-ee8aed82a2ad,Jeffrey Zeigler,Person,US,False,False,[],['Classical & Score']
+a0b44169-f3cd-4f87-82cd-6411c21dd8be,Miwa Okumura,Person,,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+a1f3ecff-0039-4448-a106-bccfedda449d,Sophie Roper,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+a2a3f910-b188-43e7-81d0-f1ac2a2f3e12,Noah Kahan,Person,US,False,False,"['folk pop', 'pop', 'folk']","['Folk & Americana', 'Pop']"
+a2d020cf-4f32-41ef-bb36-dcea34269afa,Andrew Lappin,Person,,False,False,[],"['Indie & Alternative', 'Pop']"
+a3de3425-e96b-4857-a35c-e949fab8d80b,Lauren Mayberry,Person,GB,False,False,[],"['Indie & Alternative', 'Pop']"
+a3f39a73-2ab3-4afc-9604-42c24b63f87a,Bobby Hawk,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+a3fd1f6c-e627-4c03-b22d-2292722578df,Julien Trimoreau,Person,,False,False,[],['Indie & Alternative']
+a40dadd6-a4bb-448f-ad7e-c5c6d7787536,Monica Davis,Person,,False,False,[],"['Indie & Alternative', 'Pop']"
+a4835b2e-0d1e-4639-ae93-a693f8373ca5,Zach Hanson,Person,US,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+a48b78b3-e9f8-4905-be9b-8df8d98aa6c9,Alex Proctor,Person,,False,False,[],"['Pop', 'Folk & Americana']"
+a57fd423-54cb-4dc1-a72e-403b168a14ff,Ben Mendelsohn,Person,AU,False,False,[],['Classical & Score']
+a59c5b76-ffa9-4f81-a2a4-aba76162970e,Mike Fahey,Person,,False,False,[],"['Country', 'Pop']"
+a5ac5696-10f8-411a-a677-57664828aa61,Emma Smith,Person,GB,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+a6447f44-2edf-45fc-af9e-37d84ce1b5de,Caitlin Lynch,Unknown,,False,False,[],['Indie & Alternative']
+a64ae1a6-c4e1-4562-91f6-858521e30529,Kirsty Mangan,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+a64d0166-0f12-484d-9996-65916001ae06,Paul Mahajan,Person,US,False,False,[],['Indie & Alternative']
+a670e05a-cea8-4b37-bce9-d82daf1a0fa4,Feist,Person,CA,False,False,[],['Classical & Score']
+a6816669-ac0f-4bdb-98f4-4311c5b7831d,Julian Burg,Person,US,False,False,[],"['Country', 'Pop']"
+a6e65df9-16b2-4cea-84ea-cfd5111467c8,James Anderson,Person,,False,False,[],['Indie & Alternative']
+a72bc195-dce6-4b5b-ba5c-e011d454e9c0,Nikolai Spassov,Person,,False,False,[],['Indie & Alternative']
+a7751287-9754-4e64-8566-7ebfd458a2f3,Mark Alan Miller,Person,,False,False,[],"['Country', 'Indie & Alternative']"
+a8f1361f-cdfb-462f-b94f-a23ded0bf8f0,Katie Gavin,Person,US,False,False,[],['Uncategorized']
+a94a7155-c79d-4409-9fcf-220cb0e4dc3a,Talking Heads,Group,US,False,False,[],['Uncategorized']
+a9554511-a281-435c-af56-86e7bef30260,Billy Kennedy,Person,GB,False,False,[],"['Indie & Alternative', 'Pop']"
+a9db234c-af38-41ce-81c8-238971f63471,John Sherba,Person,US,False,False,[],['Classical & Score']
+aa804343-c3ae-4498-8c25-dd043589424d,Jonathan Gandelsman,Person,US,False,False,[],['Indie & Alternative']
+aada989a-7ece-4198-8565-4d2f87d1ab4c,James Ellis Ford,Person,GB,False,False,[],"['Indie & Alternative', 'Pop']"
+ab0b6c4c-ad95-4c7f-a3c4-16004dfb5651,Juliette Salmona,Person,FR,False,False,[],['Indie & Alternative']
+ab46cf79-119c-4619-ad67-bb886a5d72e9,Adam Armstrong,Person,,False,False,[],"['Indie & Alternative', 'Pop']"
+ab926775-85a9-4b30-a712-87a8818ba2c6,The Westerlies,Group,US,False,False,[],"['Indie & Alternative', 'Pop']"
+ac97b165-26cb-426e-9cbe-8a99eb4db304,Bastien Nouri,Person,,False,False,[],['Indie & Alternative']
+ace01d39-932d-4fa4-9d8d-b69ae1ab60fc,Gabe Smith,Person,,False,False,[],['Pop']
+adc5ecca-9ae1-49da-aa9d-5e8a0207dc26,Idrîsî Ensemble,Orchestra,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+adcd8cf5-587b-4b9e-8d9b-875ab0b7c094,Emily Dagget Smith,Unknown,,False,False,[],['Indie & Alternative']
+adec1fc3-83c1-48f7-9e49-8347ac6d40b0,Neu!,Group,DE,False,False,"['krautrock', 'experimental rock', 'ambient', 'art rock', 'proto-punk']",['Indie & Alternative']
+adf8d7a6-eace-4c26-8915-fa49ec9d98c7,Red Bird Hollow,Group,,False,True,[],['Uncategorized']
+ae531ec1-83f1-4bfe-b450-e7aa0aa71d0f,Jonathan Farey,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+aeef76ed-18f3-4f99-a61d-5482f6089eda,Jarvis Taveniere,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+aef06569-098f-4218-a577-b413944d9493,HAIM,Group,US,False,False,"['indie rock', 'pop', 'rock', 'alternative rock', 'indie pop', 'leftfield']","['Indie & Alternative', 'Pop']"
+af3dfa00-5f69-428f-867a-a844a8a5af6a,Jonny Byers,Person,GB,False,False,[],"['Country', 'Pop']"
+b045bba7-7ed0-42be-a056-b8fcbe10e55b,Kate Stables,Person,GB,False,False,[],"['Indie & Alternative', 'Pop']"
+b0925f97-91e2-4f1f-b6de-a4d835158f0d,Oliver Straus,Person,US,False,False,[],['Indie & Alternative']
+b0ee191c-7b75-445e-8416-b8f9918d3b6b,Booker T. Jones,Person,US,False,False,[],['Indie & Alternative']
+b102ab95-9a3b-470c-8a85-354d07c9eb8e,Ethan Barrette,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+b1060d01-f8f1-4487-93ab-963d8010d21f,Brian McOmber,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+b106223f-bdce-4972-bc30-f7b9e5b908dd,Laurence Anslow,Person,GB,False,False,[],"['Indie & Alternative', 'Pop']"
+b142981b-361d-4d41-aa00-5a5546a550f5,Lee McMahon,Person,,False,False,[],['Indie & Alternative']
+b14f8550-fada-4fef-8ac1-1265dc8013d4,Dave Nelson,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+b1b5ae62-7cd5-41df-9eeb-d573647608fd,Marko Pop Ristov,Person,,False,False,[],['Pop']
+b1cddf29-77d6-4309-9ff6-88927226a4a5,Tadija Minčić,Person,AT,False,False,[],['Pop']
+b2056919-3ea5-421d-9bfc-ab61635188f0,Tamara Ohomush,Person,,False,False,[],['Pop']
+b2760a53-c07d-4e16-b253-ef8deb4b22c2,Laurel Sprengelmeyer,Person,,False,False,[],['Indie & Alternative']
+b2b9fdbf-4cc1-4bae-ad8b-a67062c1702e,Tom Hobden,Person,GB,False,False,[],"['Indie & Alternative', 'Pop']"
+b2dd1e87-d6e4-4972-9bc6-ee3e1cf96e71,Scott Folan,Person,,False,False,[],['Classical & Score']
+b3124cb3-05a8-4d7f-9951-a9ff6d455ba5,Maxime Le Guil,Person,FR,False,False,[],"['Folk & Americana', 'Pop']"
+b37b4bed-a7ec-4d2f-940b-7fad6d308c6e,Caroline Shaw,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+b389390c-9e62-4503-a48d-40d61235e51d,La Force,Person,CA,False,False,[],"['Indie & Alternative', 'Pop']"
+b4691384-50c3-4afd-9988-51d3ec5db65d,Hozier,Person,IE,False,False,"['soul', 'blues', 'blues rock', 'indie rock', 'pop soul', 'rock']","['Indie & Alternative', 'Folk & Americana']"
+b4e73d8e-e678-4261-b0bb-34ad000eb5cd,Keith J. Nelson,Person,US,False,False,[],['Indie & Alternative']
+b516bd48-d387-4d88-95c5-d45770588368,Chiara Ferracuti,Person,,False,False,[],['Pop']
+b538135a-4aee-432f-b9bd-7bae1357a796,Bella Blasko,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+b53bc4ac-e2f5-410d-92b7-5c2f19652eb6,Billy Halliday,Person,,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+b569861e-935b-434e-b521-7f77991299aa,Bonny Light Horseman,Group,US,False,False,['folk'],['Folk & Americana']
+b5cd5170-a2ee-4c46-9f82-f12add7117df,Liam Hebb,Person,GB,False,False,[],['Pop']
+b601bfb4-1f55-4dd5-84c7-442e90cdd5fa,Evyen Klean,Person,US,False,False,[],"['Classical & Score', 'Electronic & Ambient']"
+b6a11ada-34ad-4204-ba5c-096e052fa45d,Julian Azkoul,Person,GB,False,False,[],"['Pop', 'Indie & Alternative']"
+b6b1a3a1-f467-425c-8ee1-15c15177fee9,Megan Searl,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+b6c47394-cb4e-4b41-9f3a-22d94afb9903,André de Ridder,Person,DE,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+b750d552-ebf3-44a0-97fc-f8148043eba5,Ryan Hewitt,Person,US,False,False,[],['Uncategorized']
+b7539c32-53e7-4908-bda3-81449c367da6,Lana Del Rey,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+b7588b33-4fc0-473f-8bac-04ec29ec5218,Andrew Boullianne,Person,,False,False,[],['Uncategorized']
+b7913461-dfe3-4a54-9481-84f8cdacd275,Trever Hagen,Person,US,False,False,[],"['Electronic & Ambient', 'Indie & Alternative']"
+b7f1e2fa-e6c2-4967-9721-c680638e857b,Pavle Savic,Person,,False,False,[],['Pop']
+b8160454-0c94-4c54-922b-d6e54c9da920,Adam Goldfried,Person,,False,False,[],['Indie & Alternative']
+b8367b4b-8dec-4680-b9f4-3b3cc513f530,Phil Hanseroth,Person,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+b88029e2-befc-4e13-958f-6414f933b66d,Tom Elmhirst,Person,GB,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+b8a7c51f-362c-4dcb-a259-bc6e0095f0a6,Ed Sheeran,Person,GB,False,False,"['pop', 'folk pop', 'singer-songwriter', 'dance-pop', 'folk', 'easy listening']","['Pop', 'Folk & Americana']"
+b971900e-3ea2-4e75-8217-9aaa89e0cc81,Shahzad Ismaily,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+b9d8ab01-f3f3-4bcf-817b-a8cac239a6ee,Mickey Smith,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+b9e25253-dd51-44a6-b4c2-1c0573d94187,Glenn Kotche,Person,US,False,False,[],"['Pop', 'Indie & Alternative']"
+b9fd8084-b53b-4f08-b916-67a44c9f24b5,Paul Cartwright,Person,,False,False,[],['Uncategorized']
+ba49bbe3-188b-44d7-95f3-92ff9939af28,Julianna Barwick,Person,US,False,False,[],"['Indie & Alternative', 'Electronic & Ambient']"
+ba55276e-ad3c-4811-8334-6aece65ecf53,Jennymay Logan,Person,GB,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+ba64b35b-5a67-4604-995b-3e7e3c8608f5,Thomas Bartlett,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+bab4edb2-6412-4fc9-8d58-374a8ab1c782,Luluc,Group,AU,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+bad52589-effb-49f9-9c68-e6f92ab2b27e,Jack Manning,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+baf05baf-69fb-47dd-93c2-033536b8c385,Brandi Carlile,Person,US,False,False,"['country', 'alternative country', 'americana', 'folk rock', 'singer-songwriter']","['Folk & Americana', 'Country']"
+bb866f4f-828c-47c7-a66e-dd156f780a75,Rob Moore,Unknown,,False,False,[],"['Pop', 'Folk & Americana']"
+bbcdb888-dce3-4d40-9e92-6a61c2b8554b,Haley Bennett,Person,US,False,False,[],['Classical & Score']
+bc426e1a-2dfb-4f53-9f6d-22d360aeb169,Jessica Staveley-Taylor,Person,GB,False,False,[],"['Indie & Alternative', 'Pop']"
+bc4afcb8-04af-454b-b84a-92528c602b29,Bennett Pastor,Person,US,False,False,[],['Indie & Alternative']
+bca46a0c-25c9-42ca-98c2-e64c8a5e337e,Fred again..,Person,GB,False,False,"['electronic', 'uk garage', 'edm', 'future garage', 'dance', 'house']",['Electronic & Ambient']
+bcce1768-7a60-4095-bc07-57523c182cea,Clay Slade,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+bcda78c4-b0ff-463d-a0ff-b0e4f21fdb39,Akiko Ishikawa,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+bdca25f7-3f91-48c3-95c3-c888ac49ae57,Morgan Goff,Person,GB,False,False,[],"['Pop', 'Indie & Alternative']"
+be772b1a-24b7-4700-abc4-cb0f42f4e2c3,Sara Phillips,Person,,False,False,[],['Indie & Alternative']
+bee603ee-2d46-4321-9106-e53a7b64c129,Robin Baynton,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+bf10c0c1-48d2-4d33-b1fc-4a6fc865ac5d,Matias Tellez,Person,NO,False,False,[],"['Pop', 'Folk & Americana']"
+bf2bf522-581e-4c93-81c2-cb5b826b02e4,Audrey Hobert,Person,US,False,False,[],['Pop']
+bfe021d2-e761-44ad-8c77-33708ee681d9,Daniel Nigro,Person,US,False,False,[],['Uncategorized']
+bfe7045a-29b3-4271-879c-02b65716f9b8,Jerry Ordonez,Person,,False,False,[],"['Electronic & Ambient', 'Indie & Alternative']"
+c03b5c82-39d8-49c1-8753-902832226cee,Sean Hutchinson,Person,US,False,False,[],"['Pop', 'Indie & Alternative']"
+c1c7d81e-8e8d-40c8-b4a5-70dc6417fc8e,Joe Lambert,Person,US,False,False,[],['Indie & Alternative']
+c1f55dd7-4731-471e-9ed7-94b911663c95,Alan Ferber,Person,US,False,False,[],['Indie & Alternative']
+c2a99f6b-0738-4e3b-8263-ac7e301ed8ea,Ragnar Kjartansson,Person,IS,False,False,[],['Indie & Alternative']
+c2c21c0a-b126-44a0-ab5b-601cd0473868,Domitille Gilon,Person,,False,False,[],['Indie & Alternative']
+c302345e-54ae-4b4c-8708-1b949a7c4d49,S. Carey,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+c31dc66f-95cb-4a80-9a69-665de4cc9239,Alli Rogers,Person,,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+c359f7ee-cbcb-4cff-97e0-c1d944b97080,Rob Moose,Person,US,False,False,[],"['Folk & Americana', 'Pop']"
+c36d5448-af80-4634-996d-e4ebbdd0eb2e,Matt Chamberlain,Person,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+c405d9d0-9b6d-4c5c-ae7c-70737e0e5de5,Bojan Ilkoski,Person,,False,False,[],['Pop']
+c44e9c22-ef82-4a77-9bcd-af6c958446d6,Mumford & Sons,Group,GB,False,False,"['folk pop', 'indie folk', 'rock', 'alternative rock', 'americana', 'folk rock']","['Folk & Americana', 'Indie & Alternative']"
+c464a09c-6e10-469b-82a1-0234b189790c,Oliver Coates,Person,GB,False,False,[],"['Country', 'Pop']"
+c47e9688-07cc-4096-b0da-e37f5fa785b5,Aleksandar Stojcheski,Person,,False,False,[],['Pop']
+c519633d-5da4-4f96-8629-08c2cebd861c,Pamela Velkova,Person,,False,False,[],['Pop']
+c554dcbb-d984-46f7-b7da-774e2b54330d,Philip Bowen,Person,,False,False,[],['Classical & Score']
+c5660b39-a6bb-46f2-8278-413e0b69f88a,Alexander McKeon,Person,,False,False,[],['Uncategorized']
+c5b553cc-bdba-4dc6-bb74-978571e1c2ac,Meghan Cassidy,Person,GB,False,False,[],"['Pop', 'Indie & Alternative']"
+c5e42990-59ec-471d-98cb-0a3db09b1ef1,Aleksandar Laovski,Person,,False,False,[],['Pop']
+c6af3133-3710-4ed9-8fbf-b8f4551bd4b3,Jonathan Low,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+c7616574-4d5d-425d-b45e-5b9392e8661c,Jenn Wasner,Person,US,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+c797a0d4-8be6-4178-ba66-0f156dd64aca,Oli Jacobs,Person,US,False,False,[],"['Pop', 'Indie & Alternative']"
+c7a4dcf7-61f8-4126-bec8-3bfa3b18284a,This Is the Kit,Group,GB,False,False,[],"['Indie & Alternative', 'Pop']"
+c7fb21fa-622d-4be3-9a32-ebca83a5bf2c,Maja Efremova Shekerova,Person,,False,False,[],['Pop']
+c8a63580-9e6b-4852-bf93-c09760035e76,Bob Weir,Person,US,False,False,['rock'],['Indie & Alternative']
+c8ddb759-dcf9-4575-97ef-0a5132f6c966,Tyler McCarthy,Person,,False,False,[],['Pop']
+c8f2bb32-729b-4d6f-a857-443a5a9a506c,Caleb Burhans,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+c9274091-8aa7-465e-a513-ab5bb7cea0e9,Charlotte Reid,Person,,False,False,[],"['Country', 'Pop']"
+c93a6e2a-ed9e-4148-96b3-a49097c2f4d8,Thom Green,Person,GB,False,False,[],"['Indie & Alternative', 'Electronic & Ambient']"
+c99b6c65-dca7-4c21-ae4d-27786782f3ff,Katie Fallon,Unknown,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+c9ed3f0c-0f54-45a7-8255-92fb8fcd7c48,Harrison Whitford,Person,,False,False,[],['Indie & Alternative']
+ca0d305c-f3bc-4684-a117-085e4722aef1,Tony Berg,Person,US,False,False,[],"['Pop', 'Indie & Alternative']"
+ca452a01-b9db-461d-8e62-23d68747f6ab,Chris Thile,Person,US,False,False,[],['Uncategorized']
+caa07a3c-f49e-4182-97e0-05518e98196f,Amelia Meath,Person,US,False,False,[],['Folk & Americana']
+cb2a2f2a-68de-4dd6-b47a-64fb680e2795,Butterfly Boucher,Person,AU,False,False,[],['Uncategorized']
+cb3e097f-1b47-4c02-a829-90269ef5734b,Galya Bisengalieva,Person,KZ,False,False,[],"['Pop', 'Indie & Alternative']"
+cbfb6b2c-5529-4b81-bac7-962d6b5e4213,Nona Marie Invie,Person,US,False,False,[],['Indie & Alternative']
+cc1e27dd-f0db-42fc-98c8-ea8540526a93,SistaStrings,Group,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+cc530f9a-67e1-466c-a775-a2bc736c2671,Matthias Piccin,Person,,False,False,[],['Indie & Alternative']
+cc8d7e79-4173-490f-b0b5-6daef69ef8e6,Jon Sher,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+cd474612-4b92-44da-b105-0f1db98f13e3,Xandy Whitesel,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+cd61b21b-b186-4ed7-b7e0-46ccdcd7e9cc,Dunja Botic,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+cd9e43ec-12dc-4567-9c60-1e554164cf05,Nico Muhly,Person,US,False,False,[],"['Indie & Alternative', 'Classical & Score']"
+cdbd827f-7934-4b1e-88db-f2d9883a00cf,Louise Lapierre,Person,,False,False,[],['Indie & Alternative']
+ce2e9bb8-edcd-49c6-9607-9c74df4790dd,Aidan Hobbs,Unknown,,False,False,[],['Folk & Americana']
+ce656d3f-dd83-4dfa-9f36-e1dc20d8a99b,Cara Laskaris,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+ce69ea31-6065-43c6-ab76-4d07194cf91e,Dave Mackay,Person,GB,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+cea4a3b8-c26c-4b61-a243-cf72555e2c71,Víkingur Ólafsson,Person,IS,False,False,[],['Classical & Score']
+ceded027-f584-4415-8b3e-2454893b753f,Marina Lefkova,Person,,False,False,[],"['Pop', 'Folk & Americana']"
+cf1a938b-8267-436a-80f0-11ecea454951,Worm Crew,Group,,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+cf4e6105-7184-4d36-ac48-a0f07f1b49df,Bess Atwell,Person,GB,False,False,"['folk', 'folk rock', 'indie folk', 'indie rock', 'pop rock', 'singer-songwriter']","['Folk & Americana', 'Indie & Alternative']"
+cf5bae13-6803-433f-a822-3d030a5635c0,Peter Dinklage,Person,US,False,False,[],['Classical & Score']
+cf8a8d1c-fa71-4582-ab64-c63e42c8a11d,David Longstreth,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+d1493f28-2ed6-4e83-8d23-6c5a3d097b97,Zoe Randell,Person,,False,False,[],"['Indie & Alternative', 'Pop']"
+d1f01df7-fcac-4c64-a530-0f49aacf98bb,Serban Ghenea,Person,CA,False,False,[],"['Pop', 'Folk & Americana']"
+d2b02e43-2f8c-4d7e-b970-e9e1010d24e8,Jeremy Turner,Person,,False,False,[],['Indie & Alternative']
+d2f4a968-1f6e-4a4a-9376-ee2b2a50c87a,Boys Noize,Person,DE,False,False,[],"['Indie & Alternative', 'Electronic & Ambient']"
+d33d2590-31c4-4866-afc6-3eca8e35be33,Dan Long,Person,US,False,False,[],['Indie & Alternative']
+d34b8e16-1351-4690-bdf4-336442a4ca35,Lauren Balthrop,Person,,False,False,[],"['Indie & Alternative', 'Country']"
+d362965a-72ba-4aae-8c56-cba2cac126ac,David McQueen,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+d36a695d-348e-49da-894e-622fcdbf31ff,Tyler Spratt,Person,US,False,False,[],['Uncategorized']
+d42c8ddb-df2e-4a4a-b4ef-0993e28dcd49,Alicia Berendse,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+d4659efb-b8eb-4f03-95e9-f69ce35967a9,David Byrne,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+d487e85f-b128-40d8-8676-4f6a223ab26d,Arber Curri,Person,,False,False,[],"['Pop', 'Folk & Americana']"
+d51206ab-c122-4eca-90c1-9f1581060965,Amy Swain,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+d56d92ef-c60e-4aad-bb17-88e5a67334ab,Kyle Resnick,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+d5c5fafa-0e59-4879-b620-e89e86e6d04b,Ben Russell,Person,,False,False,[],"['Indie & Alternative', 'Pop']"
+d609e858-c033-4cfb-8441-6736e23b291c,Deradoorian,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+d63f6639-e5d5-4648-8ee9-36f7ef5f60a8,Beau Sorenson,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+d6fbf89d-c03d-4853-9bfe-c61464f10fcd,Logan Coale,Person,US,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+d7bd7372-a22c-4e4c-af62-2403d1e16a5b,Stewart Cole,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+d871b306-9690-44f4-a89b-f1cfc89ac872,Ben Lanzarone,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+d8794214-e305-4c9c-bece-23eefbac18c3,Srdjan Sretenovic,Person,,False,False,[],['Pop']
+d93791b8-eb12-4f07-8807-31ac84e01e3c,Tom Verschoren,Person,BE,False,False,[],['Indie & Alternative']
+d9ef9990-dc21-4043-8b1d-fdbe75464572,John Valesio,Person,,False,False,[],['Uncategorized']
+da11f571-3afc-4640-a7db-e25e95ead8d0,Noah Harmon,Person,,False,False,[],['Classical & Score']
+da3b6ea5-c69b-4646-866a-419b5f9cd3a8,Matt Kettle,Person,GB,False,False,[],"['Pop', 'Indie & Alternative']"
+da8f13f1-2a7f-44f7-93a8-3f5f9d7fa52d,Chad Smith,Person,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+da93733b-4c70-4661-99d2-a8136c677398,Tom Moth,Person,GB,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+daedaed0-643c-4e72-9842-8ce68a3a3864,Ella Jarrige,Person,,False,False,[],['Indie & Alternative']
+db2b5223-7747-411b-9064-2e6a88ed0657,Alicia Lee,Person,US,False,False,[],['Indie & Alternative']
+db5c075e-4994-4160-abd0-d8f655915a5d,Zack Hernandez,Person,,False,False,[],"['Electronic & Ambient', 'Indie & Alternative']"
+dbe37981-0172-41a2-9e4b-30590d720beb,Leslie Boulin-Raulet,Person,FR,False,False,[],['Indie & Alternative']
+dc122634-d1e2-49dc-aa4f-78d4fe10c98b,Equinox,Group,US,False,True,[],['Uncategorized']
+dc21d171-7204-4759-9fd0-77d031aeb40c,Frightened Rabbit,Group,GB,False,False,"['indie rock', 'folk rock', 'chamber pop', 'rock', 'acoustic rock', 'alternative rock']","['Indie & Alternative', 'Folk & Americana']"
+dcf075ad-433b-4b50-a9dc-d9fc7201b566,Caitlin Evanson,Person,,False,False,[],"['Country', 'Pop']"
+ddcecd92-b255-4c14-b158-05a2bdf0a0e2,Gabe Simon,Person,US,False,False,[],['Uncategorized']
+de02f6a0-1d0f-42b9-89bc-4a9b8bf0d256,Maxwell Welford,Person,GB,False,False,[],"['Pop', 'Indie & Alternative']"
+de250d68-9b30-4cfd-8c48-5cf288733bee,Danielle Haim,Person,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+de4cc30d-e6a8-48d5-99c5-4dd83b0443d2,Margarita Kalcheva,Person,,False,False,[],['Pop']
+de9f57b9-1fe6-4fb2-8c87-abacacd58f2c,Richard Jones,Person,GB,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+dec49112-1d81-4424-a9cf-9c43a8460018,Dave Cobb,Person,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+df35e40f-3b50-4251-b70a-40984f1e91fb,Ben Lovett,Person,GB,False,False,[],"['Folk & Americana', 'Pop']"
+df760404-f2a2-4b7d-a03c-9d459cd5be11,Richard Thomas,Unknown,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+df85b28a-dd66-48eb-bf1f-1e9171759b55,Nina de Vitry,Person,US,False,False,[],['Uncategorized']
+dfa981b2-31dc-498d-8538-92d07bea2512,Charis Jenson,Person,GB,False,False,[],"['Country', 'Pop']"
+e1295cf2-606e-4b35-ba8d-fbf5d145f51e,Antonia Kesel,Person,,False,False,[],"['Country', 'Pop']"
+e25d5c99-a611-4411-acee-7b651ea7cff4,Chris Vatalaro,Person,,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+e2af9799-2254-46a8-ba8e-31d29849bc34,Sam Cohen,Person,US,False,False,[],"['Indie & Alternative', 'Country']"
+e2ff39c4-3554-4d0e-9418-ba3710e03e47,Brooklyn Youth Chorus,Choir,US,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+e3bda984-f349-4924-b4b8-f72478bbb3f3,Julien Baker,Person,US,False,False,[],['Indie & Alternative']
+e4547aac-28f7-40f3-9a98-080034f3069d,Mat Davidson,Person,US,False,False,[],['Uncategorized']
+e4bc2d33-fd0e-4664-b4f6-dd4293813757,Craig Silvey,Person,,False,False,[],"['Indie & Alternative', 'Pop']"
+e4cf4c13-85fa-4f57-b571-27b9658dffd7,Peter Katis,Person,US,False,False,[],"['Indie & Alternative', 'Electronic & Ambient']"
+e54be6b7-5c26-4b47-bb3f-c137429b9b55,Sara Bareilles,Person,US,False,False,"['pop', 'soft rock']","['Pop', 'Indie & Alternative']"
+e5c7b94f-e264-473c-bb0f-37c85d4d5c70,Belle and Sebastian,Group,GB,False,False,[],['Indie & Alternative']
+e813f1e8-9fc6-4d49-a2e1-f324448ea79d,Derrek Phillips,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+e82fddda-c8c6-415d-9f5c-84f316edaed1,Ashton Miranda,Person,,False,False,[],"['Pop', 'Folk & Americana']"
+e85c8801-33ba-4626-847b-47d1a34ad842,Brian McTear,Person,US,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+e9daee58-676b-4456-b7c6-df09563355d2,Gabriel Kahane,Person,US,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+ea8f8af3-e3e7-4283-b135-3c62c4a6d541,J. T. Bates,Person,US,False,False,[],"['Pop', 'Folk & Americana']"
+eac962e1-0295-4e69-a266-4dab2adb4f11,Kevin Morby,Person,US,False,False,"['folk rock', 'indie folk', 'singer-songwriter']",['Folk & Americana']
+ead894c6-c2aa-4e5f-a56c-6e9db5e28ef2,Alan Richardson,Person,,False,False,[],['Indie & Alternative']
+eb04e3b9-dab5-4c4f-b2b4-ea8043234000,Arthur Sato,Person,US,False,False,[],['Classical & Score']
+eb559e55-b8b3-4e47-aafd-33ec85dad2c0,John Carlin,Person,,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+eb8326c6-3647-4915-9dd2-7369ae460eb8,Nick Rowse,Person,,False,False,[],"['Country', 'Pop']"
+ebb15840-19c5-4c4b-98b1-4cddeb4d7684,Richard Reed Parry,Person,CA,False,False,[],"['Indie & Alternative', 'Classical & Score']"
+ebba7a50-23fc-412d-9451-a9ac183b31b7,Matt Barrick,Person,,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+ebd9c94c-8014-4aea-ae0f-abbe0c8d8dd3,Ben Lanz,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+ec44302b-cad3-4b15-8990-a6c9a9640ad1,Raphaël Ankierman,Person,,False,False,[],['Indie & Alternative']
+ec9eaea1-aa29-49a9-a8b8-d3f2c66103cb,Jason Treuting,Person,US,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+ecc469cc-0d79-445c-91be-461f424ea156,Kurt Uenala,Person,CH,False,False,[],['Uncategorized']
+ecc72aa4-c695-4541-9ce6-5bc697fdc84c,Steve LoPresti,Person,,False,False,[],['Indie & Alternative']
+ed170bc4-e34f-4202-8b99-3094df63a403,Rachael Elliott,Person,,False,False,[],['Indie & Alternative']
+ed34a33b-96e0-45fc-bee3-e323c68aadea,Vicky Lester,Person,,False,False,[],"['Pop', 'Indie & Alternative']"
+ed41b7f0-5b39-433a-9274-f06d19e724a3,Wheezy,Person,US,False,False,[],"['Electronic & Ambient', 'Indie & Alternative']"
+ed58ed4e-fd99-4903-878b-7518f4d7465a,Shellback,Person,SE,False,False,[],['Pop']
+ed5b126c-3a28-4284-8412-7d3a46f515cf,Raymond Richards,Person,US,False,False,[],['Indie & Alternative']
+ed5ca919-effb-4d9c-b8d5-0e1fd8832ac0,Ivana Zdravkova,Person,,False,False,[],['Pop']
+edac26c5-5480-4c7f-a5a8-0cb3c2762000,Hank Dutt,Person,US,False,False,[],['Classical & Score']
+edf4954c-019c-4b09-ba81-c56ec3d859f9,Amber Coffman,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+eeb9ee7f-7126-49d8-a37a-35d25be7d7a4,Max Ruisi,Person,GB,False,False,[],"['Pop', 'Indie & Alternative']"
+eeeb0179-f034-46fa-9ae5-2ce64df7eeb4,Stephen Kaye,Person,US,False,False,[],"['Folk & Americana', 'Pop']"
+ef2a8c11-a35a-4c61-b750-5cb29c1223f4,Greg Kurstin,Person,US,False,False,[],"['Country', 'Pop']"
+efabe55a-5de6-4fac-8f21-41050b65ee86,Maddie Harmon,Person,,False,False,[],['Uncategorized']
+f01c71a5-8e74-48bf-baa2-48b690205a96,Sarah Chenaf,Person,FR,False,False,[],['Indie & Alternative']
+f044c2d4-216b-4997-8024-5b095f2ec7a3,Elysian Collective,Group,GB,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+f089f636-6b85-4e0e-a192-0d30ed2b44d1,Ramin Djawadi,Person,DE,False,False,"['cinematic classical', 'ambient', 'modern classical', 'orchestral']","['Classical & Score', 'Electronic & Ambient']"
+f09c100c-d780-4ccd-bcaf-2b168be8127e,Ben Lord,Person,US,False,False,[],"['Indie & Alternative', 'Electronic & Ambient']"
+f0e25e8b-9eda-45cd-a738-6f8e9355ba1d,Chris Kelly,Person,GB,False,False,[],"['Pop', 'Indie & Alternative']"
+f1020b51-df89-4ccd-bfe2-7fad00c360f1,Brad Barr,Person,US,False,False,[],['Pop']
+f23fd208-458a-4353-8d6a-1067a5cf2aa3,Dragiša Stojanov,Person,,False,False,[],['Pop']
+f2f52490-aa06-40e3-ae18-c254186b5d6d,Royal Green,Person,US,False,False,[],['Indie & Alternative']
+f358bc90-dcb9-4ecb-bac6-55d52ba755c9,Zach Condon,Person,US,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+f3a7bd94-16ec-42f2-b310-a0295e319c16,Dom Rizco,Person,,False,False,[],['Uncategorized']
+f45da029-7b00-4bf3-962c-0eeb20309cc4,Keith Urban,Person,AU,False,False,[],"['Country', 'Pop']"
+f4beb0ca-42cc-492b-a7d5-9036301ff8e7,Marianne Haynes,Person,GB,False,False,[],"['Pop', 'Indie & Alternative']"
+f5586dfa-7031-4af0-8042-19b6a1170389,Kronos Quartet,Group,US,False,False,[],['Classical & Score']
+f5601b6b-95af-441a-af6a-de47c7d23201,Maria Jeffers,Person,,False,False,[],"['Indie & Alternative', 'Pop']"
+f578d602-2ed4-4ec4-a0a7-1947cb01ac44,Stella Mozgawa,Person,AU,False,False,[],['Uncategorized']
+f58ba852-7cee-4bb9-8def-47b7b12a7a3d,Sad Sax of Shit,Group,,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+f645c9fe-8670-4070-82fd-9a7107a8dcd6,Adam Hong,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+f651478f-0835-447d-9e67-50a1fa3ab35d,Barbara Le Liepvre,Person,,False,False,[],['Indie & Alternative']
+f6904f34-0171-46d3-a8e3-077f9e03c980,Ariel Engle,Person,CA,False,False,[],"['Indie & Alternative', 'Pop']"
+f6d30f53-eb0a-4566-8f1e-00a01f61a890,Marc Desjardins,Person,,False,False,[],['Indie & Alternative']
+f7441bc7-d7de-4813-a2fc-31a4033d396d,Gracie Abrams,Person,US,False,False,"['pop', 'folk pop', 'bedroom pop', 'singer-songwriter']","['Pop', 'Folk & Americana']"
+f763bcf6-b0dc-4bdd-a0e9-60706c58871e,Romain Bly,Person,,False,False,[],['Indie & Alternative']
+f79a33f1-43ac-479b-9eca-8ecda469cd1e,Thomas Garoche,Person,,False,False,[],['Indie & Alternative']
+f80defee-0ef7-4238-8558-3cd6e3e76ed8,Shara Nova,Person,US,False,False,[],"['Indie & Alternative', 'Pop']"
+f86977d6-4598-4400-bb07-47c820289ad6,Noah Levine,Person,,False,False,[],['Uncategorized']
+f89ab9a9-e7a6-49e4-b9d7-3705cd053b98,Jules Apollinaire,Person,,False,False,[],['Uncategorized']
+f8f36f97-8e78-4afc-ae99-6a9ae733276d,Aaron Paris,Person,CA,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+f97cc069-c124-48b8-bb0e-e2add7546b95,Jeremy Murphy,Person,,False,False,[],"['Pop', 'Country']"
+f97e7bd7-ced7-4870-80ec-28ba5597d535,Noémie Ducimetière,Person,,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+fa293b08-a66d-4eef-8ee5-989aadf5dae8,Bryan Devendorf,Person,US,False,False,[],"['Indie & Alternative', 'Folk & Americana']"
+fa58cf24-0e44-421d-8519-8bf461dcfaa5,Mitski,Person,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+fa653544-cd4e-46ac-ae49-5ab8808e95dd,Gabriel Cabezas,Person,US,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+fa97dd36-1b82-43d7-a6e4-2adeafd59cef,Fleet Foxes,Group,US,False,False,[],"['Indie & Alternative', 'Pop']"
+fb06ed54-a41a-4614-b27e-5bd650ea0b70,BJ Burton,Person,US,False,False,[],"['Indie & Alternative', 'Electronic & Ambient']"
+fb0d8969-ba25-4e12-9b97-bf7dab5b13ca,Marla Hansen,Person,,False,False,[],['Indie & Alternative']
+fb9daefb-15e4-4851-9c7a-9a355e031cfc,Cormac O'Kane,Person,,False,False,[],['Pop']
+fbc12b37-6674-44cf-a586-edf53d471142,Ber Quinn,Person,IE,False,False,[],"['Pop', 'Indie & Alternative']"
+fbf20c68-c962-4c65-a90d-8dbc96a90ca1,Rachel Shapiro,Person,,False,False,[],['Indie & Alternative']
+fc88bb87-05cd-41d7-8a01-a8a8c413c74b,Emily Staveley-Taylor,Person,GB,False,False,[],"['Indie & Alternative', 'Pop']"
+fdbffd97-c991-433c-9137-cafee3ded97a,Yussef Dayes,Person,GB,False,False,[],"['Folk & Americana', 'Indie & Alternative']"
+fe79edaf-d77f-46e6-aca1-c3c4eb15a69c,The Bandana Splits,Group,US,False,False,[],"['Indie & Alternative', 'Country']"
+ff95eb47-41c4-4f7f-a104-cdc30f02e872,Brian Eno,Person,GB,False,False,"['ambient', 'electronic', 'experimental rock', 'art rock', 'drone', 'glam rock']","['Electronic & Ambient', 'Indie & Alternative']"
+ffadf26a-2593-4eaf-8c5d-a54cbc5aedc5,Patrik Berger,Person,SE,False,False,[],"['Indie & Alternative', 'Pop']"

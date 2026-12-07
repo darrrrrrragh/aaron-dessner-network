@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aaron Dessner — Collaboration Network Explorer</title>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --panel: #171a23;
+      --panel-2: #1f2430;
+      --border: #2b3242;
+      --text: #e8ecf4;
+      --muted: #9aa4b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 13px;
+      overflow: hidden;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr 290px;
+      grid-template-rows: 52px 1fr 112px;
+      height: 100vh;
+    }
+    .layout.hide-left { grid-template-columns: 0px 1fr 290px; }
+    .layout.hide-right { grid-template-columns: 270px 1fr 0px; }
+    .layout.hide-left.hide-right { grid-template-columns: 0px 1fr 0px; }
+    .layout.hide-left aside.left,
+    .layout.hide-right aside.right {
+      display: none;
+    }
+    header {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+    .brand span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .header-stats {
+      display: flex;
+      gap: 18px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .header-stats b { color: var(--text); }
+
+    aside.left {
+      grid-column: 1;
+      grid-row: 2 / 4;
+      min-width: 0;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    aside.right {
+      grid-column: 3;
+      grid-row: 2 / 4;
+      min-width: 0;
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    main.canvas-wrap {
+      grid-column: 2;
+      grid-row: 2;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+      background: radial-gradient(circle at center, #161b26 0%, #0f1117 75%);
+      overflow: hidden;
+    }
+    svg#graph {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    svg#graph:active { cursor: grabbing; }
+
+    section.timeline-bar {
+      grid-column: 2;
+      grid-row: 3;
+      min-width: 0;
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      padding: 8px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .timeline-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    svg#timeline {
+      width: 100%;
+      height: 82px;
+      display: block;
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ctrl-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      outline: none;
+      font-size: 12.5px;
+    }
+    input[type="text"]:focus { border-color: var(--accent); }
+
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 11.5px;
+      user-select: none;
+      transition: all 0.12s ease;
+    }
+    .pill:hover { border-color: #4b556b; color: var(--text); }
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .era-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .era-btn {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 11px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .era-btn:hover { color: var(--text); border-color: #4b556b; }
+    .era-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0;
+      color: var(--text);
+      font-size: 12px;
+    }
+    .toggle-row input { cursor: pointer; accent-color: var(--accent); }
+
+    .overlay-controls {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      gap: 6px;
+      z-index: 5;
+    }
+    .btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(23, 26, 35, 0.9);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 11.5px;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .legend {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(23, 26, 35, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+
+    .card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      background: rgba(255,255,255,0.07);
+      color: var(--muted);
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+    .list-item {
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .list-item:last-child { border-bottom: none; }
+    .list-item:hover .item-title { color: var(--accent); }
+    .item-sub { color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .item-count { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(15, 17, 23, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+      font-size: 11.5px;
+      color: var(--text);
+      z-index: 100;
+      display: none;
+      max-width: 260px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <header>
+    <div class="brand">
+      <h1>Aaron Dessner Collaboration Network</h1>
+      <span>MusicBrainz Liner-Note Bipartite Projection</span>
+    </div>
+    <div class="header-stats">
+      <span>Artists: <b id="stat-nodes">0</b></span>
+      <span>Edges: <b id="stat-edges">0</b></span>
+      <span>Works: <b id="stat-works">0</b></span>
+    </div>
+  </header>
+
+  <aside class="left">
+    <div class="ctrl-group">
+      <div class="ctrl-label">Find Artist</div>
+      <input type="text" id="search-input" placeholder="e.g. Taylor Swift, Justin Vernon..." />
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-label">
+        <span>Time Window</span>
+        <span id="year-label">2000 – 2026</span>
+      </div>
+      <div class="era-grid" id="era-presets"></div>
+      <div class="range-row">
+        <span style="color:var(--muted);width:34px" id="min-yr-val">2000</span>
+        <input type="range" id="year-min" min="1998" max="2026" value="2000" />
+      </div>
+      <div class="range-row">
+        <span style="color:var(--muted);width:34px" id="max-yr-val">2026</span>
+        <input type="range" id="year-max" min="1998" max="2026" value="2026" />
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-label">
+        <span>Genres (Release / Track)</span>
+        <a href="#" id="genre-all-btn" style="color:var(--accent);text-decoration:none;font-size:10.5px;">All</a>
+      </div>
+      <div class="pill-wrap" id="genre-pills"></div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-label">Credit Roles</div>
+      <div class="pill-wrap" id="role-pills"></div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-label">
+        <span>Graph Density</span>
+        <span id="max-nodes-label">55 nodes</span>
+      </div>
+      <input type="range" id="max-nodes" min="15" max="200" step="5" value="55" />
+      <div class="ctrl-label" style="margin-top:4px;">
+        <span>Min Projects</span>
+        <span id="min-proj-label">1+</span>
+      </div>
+      <input type="range" id="min-projects" min="1" max="5" step="1" value="1" />
+      <label class="toggle-row">
+        <span>Include Bands / Groups</span>
+        <input type="checkbox" id="toggle-groups" checked />
+      </label>
+      <label class="toggle-row">
+        <span>Exclude Live & Compilations</span>
+        <input type="checkbox" id="toggle-studio" checked />
+      </label>
+      <label class="toggle-row">
+        <span>Show Artist-Artist Co-Edges</span>
+        <input type="checkbox" id="toggle-triads" checked />
+      </label>
+      <label class="toggle-row">
+        <span>Show All Node Labels</span>
+        <input type="checkbox" id="toggle-all-labels" />
+      </label>
+    </div>
+  </aside>
+
+  <main class="canvas-wrap">
+    <div class="overlay-controls">
+      <button class="btn" id="btn-toggle-left">Hide Filters</button>
+      <button class="btn" id="btn-genre-layout">Group by Genre</button>
+      <button class="btn" id="btn-fit">Fit Graph</button>
+      <button class="btn" id="btn-reheat">Re-layout</button>
+      <button class="btn" id="btn-toggle-right">Hide Inspector</button>
+    </div>
+    <svg id="graph"></svg>
+    <div class="legend" id="legend"></div>
+  </main>
+
+  <aside class="right" id="inspector">
+    <div class="card">
+      <h3>Inspector</h3>
+      <div style="color:var(--muted);line-height:1.45;">
+        Click any <b>artist node</b> to view their profile and projects, or click any <b>edge</b> to inspect the exact tracks & albums linking two collaborators.
+      </div>
+    </div>
+    <div class="card">
+      <h3>Top Filtered Collaborators</h3>
+      <div id="top-list"></div>
+    </div>
+  </aside>
+
+  <section class="timeline-bar">
+    <div class="timeline-head">
+      <span>Collaborating Works Per Year (Filtered by Genre &amp; Role — click bar or adjust sliders)</span>
+      <span id="timeline-note"></span>
+    </div>
+    <svg id="timeline"></svg>
+  </section>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="graph_data.js"></script>
+<script>
+const GENRE_COLORS = {
+  "Indie & Alternative": "#38bdf8",
+  "Folk & Americana": "#34d399",
+  "Pop": "#f472b6",
+  "Country": "#fb923c",
+  "Electronic & Ambient": "#a78bfa",
+  "Classical & Score": "#facc15",
+  "Uncategorized": "#64748b",
+};
+
+const ALL_ROLES = [
+  { id: "primary", label: "Primary Artist", defaultOn: true },
+  { id: "band_member", label: "Band Member", defaultOn: true },
+  { id: "producer", label: "Producer", defaultOn: true },
+  { id: "performer", label: "Instrument / Vocal", defaultOn: true },
+  { id: "writer", label: "Writer / Composer", defaultOn: true },
+  { id: "arranger", label: "Arranger / Orch.", defaultOn: true },
+  { id: "technical", label: "Mix / Recording / Eng.", defaultOn: false },
+];
+
+const ERA_PRESETS = [
+  { label: "All (2000–2026)", min: 2000, max: 2026 },
+  { label: "2000–2009 Early", min: 2000, max: 2009 },
+  { label: "2010–2016 Indie Prod", min: 2010, max: 2016 },
+  { label: "2017–2019 BRM / Long Pond", min: 2017, max: 2019 },
+  { label: "2020–2026 Pop & Scores", min: 2020, max: 2026 },
+];
+
+let BUNDLE = null;
+let artistMap = new Map();
+let workMap = new Map();
+
+const state = {
+  yearMin: 2000,
+  yearMax: 2026,
+  genres: new Set(),
+  roles: new Set(ALL_ROLES.filter(r => r.defaultOn).map(r => r.id)),
+  maxNodes: 55,
+  minProjects: 1,
+  includeGroups: true,
+  excludeLiveComp: true,
+  includeTriads: true,
+  groupByGenre: false,
+  showAllLabels: false,
+  zoomScale: 1,
+  search: "",
+  selectedNodeId: null,
+  selectedEdgeKey: null,
+};
+
+let simulation = null;
+let svg, zoomLayer, genreAnchorG, linkG, nodeG, labelG, zoomBehavior;
+let currentNodes = [];
+let currentLinks = [];
+
+async function loadBundle() {
+  if (window.GRAPH_BUNDLE) {
+    return window.GRAPH_BUNDLE;
+  }
+  const resp = await fetch("../data/processed/graph_bundle.json");
+  if (!resp.ok) throw new Error("Failed to load graph_bundle.json");
+  return resp.json();
+}
+
+function initUI() {
+  // Legend
+  const legend = document.getElementById("legend");
+  Object.entries(GENRE_COLORS).forEach(([g, col]) => {
+    const item = document.createElement("div");
+    item.className = "legend-item";
+    item.innerHTML = `<span class="dot" style="background:${col}"></span><span>${g}</span>`;
+    legend.appendChild(item);
+  });
+
+  // Era presets
+  const eraWrap = document.getElementById("era-presets");
+  ERA_PRESETS.forEach((era, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "era-btn" + (idx === 0 ? " active" : "");
+    btn.textContent = era.label;
+    btn.onclick = () => {
+      state.yearMin = era.min;
+      state.yearMax = era.max;
+      document.getElementById("year-min").value = era.min;
+      document.getElementById("year-max").value = era.max;
+      syncEraHighlight();
+      updateGraph();
+    };
+    eraWrap.appendChild(btn);
+  });
+
+  // Genre pills
+  const genreCounts = new Map();
+  BUNDLE.works.forEach(w => {
+    w.macro_genres.forEach(g => genreCounts.set(g, (genreCounts.get(g) || 0) + 1));
+  });
+  const sortedGenres = [...genreCounts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([g]) => g);
+
+  sortedGenres.forEach(g => state.genres.add(g));
+  const genreWrap = document.getElementById("genre-pills");
+  sortedGenres.forEach(g => {
+    const pill = document.createElement("div");
+    pill.className = "pill active";
+    pill.dataset.genre = g;
+    pill.innerHTML = `<span class="dot" style="background:${GENRE_COLORS[g] || '#64748b'}"></span><span>${g}</span>`;
+    pill.onclick = () => {
+      // If all were active, clicking one isolates it for quick data exploration; otherwise toggle
+      if (state.genres.size === sortedGenres.length) {
+        state.genres = new Set([g]);
+      } else if (state.genres.has(g)) {
+        state.genres.delete(g);
+        if (state.genres.size === 0) sortedGenres.forEach(x => state.genres.add(x));
+      } else {
+        state.genres.add(g);
+      }
+      syncGenrePills();
+      updateGraph();
+    };
+    genreWrap.appendChild(pill);
+  });
+
+  document.getElementById("genre-all-btn").onclick = (e) => {
+    e.preventDefault();
+    sortedGenres.forEach(g => state.genres.add(g));
+    syncGenrePills();
+    updateGraph();
+  };
+
+  // Role pills
+  const roleWrap = document.getElementById("role-pills");
+  ALL_ROLES.forEach(r => {
+    const pill = document.createElement("div");
+    pill.className = "pill" + (state.roles.has(r.id) ? " active" : "");
+    pill.textContent = r.label;
+    pill.onclick = () => {
+      if (state.roles.has(r.id)) {
+        if (state.roles.size > 1) state.roles.delete(r.id);
+      } else {
+        state.roles.add(r.id);
+      }
+      pill.classList.toggle("active", state.roles.has(r.id));
+      updateGraph();
+    };
+    roleWrap.appendChild(pill);
+  });
+
+  // Sliders & toggles
+  const yrMinEl = document.getElementById("year-min");
+  const yrMaxEl = document.getElementById("year-max");
+  yrMinEl.oninput = () => {
+    state.yearMin = Math.min(+yrMinEl.value, state.yearMax);
+    yrMinEl.value = state.yearMin;
+    syncEraHighlight();
+    updateGraph();
+  };
+  yrMaxEl.oninput = () => {
+    state.yearMax = Math.max(+yrMaxEl.value, state.yearMin);
+    yrMaxEl.value = state.yearMax;
+    syncEraHighlight();
+    updateGraph();
+  };
+
+  document.getElementById("max-nodes").oninput = (e) => {
+    state.maxNodes = +e.target.value;
+    document.getElementById("max-nodes-label").textContent = `${state.maxNodes} nodes`;
+    updateGraph();
+  };
+  document.getElementById("min-projects").oninput = (e) => {
+    state.minProjects = +e.target.value;
+    document.getElementById("min-proj-label").textContent = `${state.minProjects}+`;
+    updateGraph();
+  };
+  document.getElementById("toggle-groups").onchange = (e) => {
+    state.includeGroups = e.target.checked;
+    updateGraph();
+  };
+  document.getElementById("toggle-studio").onchange = (e) => {
+    state.excludeLiveComp = e.target.checked;
+    updateGraph();
+  };
+  document.getElementById("toggle-triads").onchange = (e) => {
+    state.includeTriads = e.target.checked;
+    updateGraph();
+  };
+  document.getElementById("toggle-all-labels").onchange = (e) => {
+    state.showAllLabels = e.target.checked;
+    applyHighlight();
+  };
+  document.getElementById("search-input").oninput = (e) => {
+    state.search = e.target.value.trim().toLowerCase();
+    applyHighlight();
+  };
+
+  // SVG init
+  svg = d3.select("#graph");
+  svg.on("click", () => {
+    if (state.selectedNodeId || state.selectedEdgeKey) resetInspector();
+  });
+  zoomLayer = svg.append("g");
+  genreAnchorG = zoomLayer.append("g").attr("class", "genre-anchors");
+  linkG = zoomLayer.append("g").attr("class", "links");
+  nodeG = zoomLayer.append("g").attr("class", "nodes");
+  labelG = zoomLayer.append("g").attr("class", "labels");
+
+  zoomBehavior = d3.zoom()
+    .scaleExtent([0.15, 5])
+    .on("zoom", (event) => {
+      zoomLayer.attr("transform", event.transform);
+      if (Math.abs(event.transform.k - state.zoomScale) > 0.08) {
+        state.zoomScale = event.transform.k;
+        applyHighlight();
+      }
+    });
+  svg.call(zoomBehavior);
+
+  const genreLayoutBtn = document.getElementById("btn-genre-layout");
+  genreLayoutBtn.onclick = () => {
+    state.groupByGenre = !state.groupByGenre;
+    genreLayoutBtn.classList.toggle("active", state.groupByGenre);
+    updateGraph();
+  };
+  document.getElementById("btn-fit").onclick = () => fitToView(true);
+  document.getElementById("btn-reheat").onclick = () => {
+    if (simulation) simulation.alpha(0.85).restart();
+  };
+
+  const layoutEl = document.querySelector(".layout");
+  const leftBtn = document.getElementById("btn-toggle-left");
+  const rightBtn = document.getElementById("btn-toggle-right");
+  leftBtn.onclick = () => {
+    const hidden = layoutEl.classList.toggle("hide-left");
+    leftBtn.textContent = hidden ? "Show Filters" : "Hide Filters";
+  };
+  rightBtn.onclick = () => {
+    const hidden = layoutEl.classList.toggle("hide-right");
+    rightBtn.textContent = hidden ? "Show Inspector" : "Hide Inspector";
+  };
+
+  let lastYearGenreCounts = null;
+  const origRenderTimeline = renderTimeline;
+  window._redrawOnResize = () => {
+    if (lastYearGenreCounts) origRenderTimeline(lastYearGenreCounts);
+  };
+  window._setLastTimelineData = (ygc) => { lastYearGenreCounts = ygc; };
+
+  new ResizeObserver(() => {
+    window._redrawOnResize();
+    fitToView(false);
+  }).observe(document.querySelector("main.canvas-wrap"));
+}
+
+function syncGenrePills() {
+  document.querySelectorAll("#genre-pills .pill").forEach(p => {
+    p.classList.toggle("active", state.genres.has(p.dataset.genre));
+  });
+}
+
+function syncEraHighlight() {
+  document.getElementById("min-yr-val").textContent = state.yearMin;
+  document.getElementById("max-yr-val").textContent = state.yearMax;
+  document.getElementById("year-label").textContent = `${state.yearMin} – ${state.yearMax}`;
+  const btns = document.querySelectorAll("#era-presets .era-btn");
+  ERA_PRESETS.forEach((era, i) => {
+    btns[i].classList.toggle("active", era.min === state.yearMin && era.max === state.yearMax);
+  });
+}
+
+function buildFilteredProjection() {
+  const workParticipants = new Map(); // work_id -> Map<artist_id, Set<role>>
+  const yearGenreCounts = new Map(); // year -> Map<genre, Set<rg_id>>
+
+  for (const c of BUNDLE.credits) {
+    if (!state.roles.has(c.role_bucket)) continue;
+    const a = artistMap.get(c.artist_id);
+    if (!a) continue;
+    if (!state.includeGroups && a.artist_type !== "Person") continue;
+
+    const w = workMap.get(c.work_id);
+    if (!w) continue;
+    if (state.excludeLiveComp && (w.release_kind === "Live" || w.release_kind === "Compilation")) {
+      continue;
+    }
+    const matchingGenres = w.macro_genres.filter(g => state.genres.has(g));
+    if (matchingGenres.length === 0) continue;
+
+    if (w.year != null) {
+      if (!yearGenreCounts.has(w.year)) yearGenreCounts.set(w.year, new Map());
+      const yg = yearGenreCounts.get(w.year);
+      const topG = matchingGenres[0];
+      if (!yg.has(topG)) yg.set(topG, new Set());
+      yg.get(topG).add(w.rg_id || w.work_id);
+    }
+
+    if (w.year == null || w.year < state.yearMin || w.year > state.yearMax) continue;
+
+    if (!workParticipants.has(w.work_id)) workParticipants.set(w.work_id, new Map());
+    const pm = workParticipants.get(w.work_id);
+    if (!pm.has(a.artist_id)) pm.set(a.artist_id, new Set());
+    pm.get(a.artist_id).add(c.role_bucket);
+  }
+
+  // Score collaborators directly connected to Aaron (or band co-appearances) to keep top N crisp
+  const aaronId = BUNDLE.aaron_id;
+  const artistScore = new Map();
+  const artistProjects = new Map();
+  const artistTracks = new Map();
+  const artistGenres = new Map();
+  const artistRoles = new Map();
+  const activeWorks = new Set();
+
+  for (const [wid, pm] of workParticipants.entries()) {
+    if (pm.size < 2) continue;
+    activeWorks.add(wid);
+    const w = workMap.get(wid);
+    const rgKey = w.rg_id || wid;
+    for (const [aid, roles] of pm.entries()) {
+      if (!artistProjects.has(aid)) artistProjects.set(aid, new Set());
+      artistProjects.get(aid).add(rgKey);
+      artistTracks.set(aid, (artistTracks.get(aid) || 0) + 1);
+      if (!artistGenres.has(aid)) artistGenres.set(aid, new Map());
+      const gm = artistGenres.get(aid);
+      for (const g of w.macro_genres) {
+        if (g !== "Uncategorized" && state.genres.has(g)) gm.set(g, (gm.get(g) || 0) + 1);
+      }
+      if (!artistRoles.has(aid)) artistRoles.set(aid, new Set());
+      roles.forEach(r => artistRoles.get(aid).add(r));
+    }
+  }
+
+  for (const [aid, rgs] of artistProjects.entries()) {
+    if (aid !== aaronId && rgs.size < state.minProjects) continue;
+    const bonus = aid === aaronId ? 1e9 : (artistMap.get(aid).is_core_band ? 5000 : 0);
+    artistScore.set(aid, bonus + rgs.size * 10 + (artistTracks.get(aid) || 0));
+  }
+
+  const keptIds = new Set(
+    [...artistScore.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, state.maxNodes)
+      .map(([aid]) => aid)
+  );
+
+  // Build projected edges among keptIds
+  const edgeMap = new Map();
+  for (const wid of activeWorks) {
+    const pm = workParticipants.get(wid);
+    const w = workMap.get(wid);
+    const rgKey = w.rg_id || wid;
+    const ids = [...pm.keys()].filter(id => keptIds.has(id)).sort();
+    if (ids.length < 2) continue;
+
+    for (let i = 0; i < ids.length; i++) {
+      for (let j = i + 1; j < ids.length; j++) {
+        const u = ids[i], v = ids[j];
+        if (!state.includeTriads && u !== aaronId && v !== aaronId) continue;
+        const key = `${u}|${v}`;
+        let e = edgeMap.get(key);
+        if (!e) {
+          e = {
+            key,
+            source: u,
+            target: v,
+            projects: new Map(), // rgKey -> {title, year, kind, genres, tracks: []}
+            trackCount: 0,
+            minYear: 9999,
+            maxYear: 0,
+            genreCounts: new Map(),
+          };
+          edgeMap.set(key, e);
+        }
+        e.trackCount += 1;
+        if (w.year != null) {
+          e.minYear = Math.min(e.minYear, w.year);
+          e.maxYear = Math.max(e.maxYear, w.year);
+        }
+        for (const g of w.macro_genres) {
+          if (g !== "Uncategorized" && state.genres.has(g)) e.genreCounts.set(g, (e.genreCounts.get(g) || 0) + 1);
+        }
+        if (!e.projects.has(rgKey)) {
+          e.projects.set(rgKey, {
+            title: w.rg_title,
+            year: w.year,
+            kind: w.release_kind,
+            genres: w.macro_genres,
+            tracks: [],
+          });
+        }
+        e.projects.get(rgKey).tracks.push({
+          title: w.title,
+          year: w.year,
+          uRoles: [...pm.get(u)],
+          vRoles: [...pm.get(v)],
+        });
+      }
+    }
+  }
+
+  const nodes = [...keptIds].map(aid => {
+    const a = artistMap.get(aid);
+    const gm = artistGenres.get(aid);
+    let topGenre = a.macro_genres.find(g => state.genres.has(g)) || a.macro_genres[0] || "Uncategorized";
+    if (gm && gm.size > 0) {
+      topGenre = [...gm.entries()].sort((x, y) => y[1] - x[1])[0][0];
+    }
+    const projCount = artistProjects.get(aid)?.size || 0;
+    const trackCount = artistTracks.get(aid) || 0;
+    return {
+      ...a,
+      topGenre,
+      projCount,
+      trackCount,
+      roles: [...(artistRoles.get(aid) || [])],
+      radius: aid === aaronId ? 21 : Math.max(7, Math.min(16, 5.5 + Math.sqrt(projCount) * 2.2)),
+    };
+  });
+
+  const links = [...edgeMap.values()].map(e => {
+    const projCount = e.projects.size;
+    const topGenre = e.genreCounts.size
+      ? [...e.genreCounts.entries()].sort((a, b) => b[1] - a[1])[0][0]
+      : "Uncategorized";
+    return {
+      ...e,
+      projCount,
+      weight: projCount + 0.25 * e.trackCount,
+      topGenre,
+    };
+  });
+
+  return { nodes, links, activeWorksCount: activeWorks.size, yearGenreCounts };
+}
+
+function updateGraph() {
+  const { nodes, links, activeWorksCount, yearGenreCounts } = buildFilteredProjection();
+
+  // Preserve previous coordinates for smooth transitions
+  const prevPos = new Map(currentNodes.map(n => [n.artist_id, { x: n.x, y: n.y, vx: n.vx, vy: n.vy }]));
+  const wrap = document.querySelector("main.canvas-wrap").getBoundingClientRect();
+  const cx = wrap.width / 2, cy = wrap.height / 2;
+
+  nodes.forEach(n => {
+    const prev = prevPos.get(n.artist_id);
+    if (prev) {
+      n.x = prev.x; n.y = prev.y; n.vx = prev.vx; n.vy = prev.vy;
+    } else if (n.is_aaron) {
+      n.fx = cx; n.fy = cy;
+    } else {
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 120 + Math.random() * 160;
+      n.x = cx + Math.cos(ang) * dist;
+      n.y = cy + Math.sin(ang) * dist;
+    }
+    if (n.is_aaron) { n.fx = cx; n.fy = cy; }
+  });
+
+  currentNodes = nodes;
+  currentLinks = links;
+
+  document.getElementById("stat-nodes").textContent = nodes.length;
+  document.getElementById("stat-edges").textContent = links.length;
+  document.getElementById("stat-works").textContent = activeWorksCount;
+
+  if (simulation) simulation.stop();
+
+  const GENRE_SECTORS = [
+    "Indie & Alternative",
+    "Folk & Americana",
+    "Pop",
+    "Country",
+    "Electronic & Ambient",
+    "Classical & Score",
+    "Uncategorized",
+  ];
+  const activeGenreCounts = new Map();
+  nodes.forEach(n => {
+    if (!n.is_aaron) {
+      activeGenreCounts.set(n.topGenre, (activeGenreCounts.get(n.topGenre) || 0) + 1);
+    }
+  });
+  const activeGenres = GENRE_SECTORS.filter(g => (activeGenreCounts.get(g) || 0) > 0);
+  const anchorMap = new Map();
+  genreAnchorG.selectAll("*").remove();
+
+  if (state.groupByGenre && activeGenres.length > 0) {
+    // Allocate angular sectors proportional to sqrt(nodeCount) so large genres get room
+    const weights = activeGenres.map(g => Math.max(1.2, Math.sqrt(activeGenreCounts.get(g) || 1)));
+    const totalW = weights.reduce((a, b) => a + b, 0);
+    let cursorAng = -Math.PI * 0.72;
+    const ringRadius = 330;
+
+    activeGenres.forEach((g, idx) => {
+      const span = (weights[idx] / totalW) * Math.PI * 2;
+      const midAng = cursorAng + span / 2;
+      cursorAng += span;
+      const dist = ringRadius + (activeGenreCounts.get(g) > 12 ? 30 : 0);
+      anchorMap.set(g, {
+        x: cx + Math.cos(midAng) * dist,
+        y: cy + Math.sin(midAng) * dist,
+      });
+    });
+
+    // Dynamic halo circles updated as nodes settle
+    const hullData = activeGenres.map(g => ({ genre: g }));
+    genreAnchorG.selectAll("circle.genre-halo")
+      .data(hullData, d => d.genre)
+      .enter().append("circle")
+      .attr("class", "genre-halo")
+      .attr("fill", d => GENRE_COLORS[d.genre] || "#64748b")
+      .attr("fill-opacity", 0.06)
+      .attr("stroke", d => GENRE_COLORS[d.genre] || "#64748b")
+      .attr("stroke-opacity", 0.3)
+      .attr("stroke-width", 1.2)
+      .attr("stroke-dasharray", "5 5");
+
+    genreAnchorG.selectAll("text.genre-title")
+      .data(hullData, d => d.genre)
+      .enter().append("text")
+      .attr("class", "genre-title")
+      .attr("text-anchor", "middle")
+      .attr("fill", d => GENRE_COLORS[d.genre] || "#9aa4b8")
+      .attr("font-size", "12px")
+      .attr("font-weight", "700")
+      .attr("letter-spacing", "0.03em")
+      .attr("paint-order", "stroke")
+      .attr("stroke", "#0f1117")
+      .attr("stroke-width", 4)
+      .text(d => `${d.genre} (${activeGenreCounts.get(d.genre)})`);
+  }
+
+  simulation = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(links).id(d => d.artist_id).distance(d => {
+      const touchesAaron = d.source.is_aaron || d.target.is_aaron || d.source === BUNDLE.aaron_id || d.target === BUNDLE.aaron_id;
+      if (state.groupByGenre) return touchesAaron ? 260 : 95;
+      return touchesAaron ? Math.max(130, 300 - Math.sqrt(d.weight) * 24) : 145;
+    }).strength(d => {
+      if (state.groupByGenre) {
+        const touchesAaron = d.source.is_aaron || d.target.is_aaron || d.source === BUNDLE.aaron_id || d.target === BUNDLE.aaron_id;
+        return touchesAaron ? 0.03 : 0.14;
+      }
+      return Math.min(0.6, 0.06 + d.projCount * 0.035);
+    }))
+    .force("charge", d3.forceManyBody().strength(d => d.is_aaron ? -900 : (state.groupByGenre ? -220 : -340)))
+    .force("collide", d3.forceCollide().radius(d => d.radius + (state.groupByGenre ? 26 : 20)))
+    .force("center", d3.forceCenter(cx, cy).strength(0.04));
+
+  if (state.groupByGenre) {
+    simulation
+      .force("x", d3.forceX(d => d.is_aaron ? cx : (anchorMap.get(d.topGenre)?.x ?? cx)).strength(d => d.is_aaron ? 0 : 0.55))
+      .force("y", d3.forceY(d => d.is_aaron ? cy : (anchorMap.get(d.topGenre)?.y ?? cy)).strength(d => d.is_aaron ? 0 : 0.55));
+  }
+
+  const linkSel = linkG.selectAll("path").data(links, d => d.key);
+  linkSel.exit().remove();
+  const linkEnter = linkSel.enter().append("path")
+    .attr("fill", "none")
+    .attr("stroke-linecap", "round")
+    .style("cursor", "pointer")
+    .on("mouseover", (ev, d) => showTooltip(ev, `<b>${nodeName(d.source)} ↔ ${nodeName(d.target)}</b><br>${d.projCount} project(s), ${d.trackCount} track(s)<br>${d.minYear === d.maxYear ? d.minYear : `${d.minYear}–${d.maxYear}`}`))
+    .on("mousemove", moveTooltip)
+    .on("mouseout", hideTooltip)
+    .on("click", (ev, d) => {
+      ev.stopPropagation();
+      state.selectedEdgeKey = d.key;
+      state.selectedNodeId = null;
+      renderEdgeInspector(d);
+      applyHighlight();
+    });
+  const linkMerged = linkEnter.merge(linkSel)
+    .attr("stroke", d => GENRE_COLORS[d.topGenre] || "#475569")
+    .attr("stroke-width", d => Math.min(5, 0.9 + Math.sqrt(d.projCount) * 0.85));
+
+  const nodeSel = nodeG.selectAll("circle").data(nodes, d => d.artist_id);
+  nodeSel.exit().remove();
+  const nodeEnter = nodeSel.enter().append("circle")
+    .style("cursor", "pointer")
+    .call(d3.drag()
+      .on("start", (ev, d) => {
+        if (!ev.active) simulation.alphaTarget(0.25).restart();
+        d.fx = d.x; d.fy = d.y;
+      })
+      .on("drag", (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
+      .on("end", (ev, d) => {
+        if (!ev.active) simulation.alphaTarget(0);
+        if (!d.is_aaron) { d.fx = null; d.fy = null; }
+      }))
+    .on("mouseover", (ev, d) => {
+      d._hovered = true;
+      applyHighlight();
+      showTooltip(ev, `<b>${d.name}</b> (${d.artist_type})<br>${d.projCount} project(s), ${d.trackCount} track(s)<br>Top genre: ${d.topGenre}`);
+    })
+    .on("mousemove", moveTooltip)
+    .on("mouseout", (ev, d) => {
+      d._hovered = false;
+      applyHighlight();
+      hideTooltip();
+    })
+    .on("click", (ev, d) => {
+      ev.stopPropagation();
+      state.selectedNodeId = d.artist_id;
+      state.selectedEdgeKey = null;
+      renderNodeInspector(d);
+      applyHighlight();
+    });
+  const nodeMerged = nodeEnter.merge(nodeSel)
+    .attr("r", d => d.radius)
+    .attr("fill", d => d.is_aaron ? "#f59e0b" : (GENRE_COLORS[d.topGenre] || "#64748b"))
+    .attr("stroke", d => d.is_aaron ? "#fff" : (d.is_core_band ? "#f59e0b" : "#0f1117"))
+    .attr("stroke-width", d => d.is_aaron ? 2.5 : (d.is_core_band ? 2 : 1.2));
+
+  const labelSel = labelG.selectAll("text").data(nodes, d => d.artist_id);
+  labelSel.exit().remove();
+  const labelEnter = labelSel.enter().append("text")
+    .attr("font-size", d => d.is_aaron ? "13.5px" : ((d.is_core_band || d.projCount >= 8) ? "11.5px" : "10.5px"))
+    .attr("font-weight", d => (d.is_aaron || d.is_core_band) ? "650" : "450")
+    .attr("fill", "#e8ecf4")
+    .attr("paint-order", "stroke")
+    .attr("stroke", "#0f1117")
+    .attr("stroke-width", 4)
+    .style("pointer-events", "none");
+  const labelMerged = labelEnter.merge(labelSel)
+    .text(d => d.name);
+
+  let tickCount = 0;
+  let fittedOnce = false;
+  simulation.on("tick", () => {
+    linkMerged.attr("d", d => {
+      const x1 = d.source.x, y1 = d.source.y;
+      const x2 = d.target.x, y2 = d.target.y;
+      const dx = x2 - x1, dy = y2 - y1;
+      const dist = Math.hypot(dx, dy) || 1;
+      const bend = Math.min(28, dist * 0.1);
+      const mx = (x1 + x2) / 2 - (dy / dist) * bend;
+      const my = (y1 + y2) / 2 + (dx / dist) * bend;
+      return `M${x1},${y1} Q${mx},${my} ${x2},${y2}`;
+    });
+    nodeMerged
+      .attr("cx", d => d.x)
+      .attr("cy", d => d.y);
+    labelMerged
+      .attr("x", d => d.x)
+      .attr("y", d => d.y)
+      .attr("text-anchor", d => d.is_aaron ? "middle" : (d.x >= cx ? "start" : "end"))
+      .attr("dx", d => d.is_aaron ? 0 : (d.x >= cx ? d.radius + 6 : -(d.radius + 6)))
+      .attr("dy", d => d.is_aaron ? d.radius + 16 : "0.32em");
+
+    if (state.groupByGenre) {
+      const byGenre = new Map();
+      nodes.forEach(n => {
+        if (n.is_aaron) return;
+        if (!byGenre.has(n.topGenre)) byGenre.set(n.topGenre, []);
+        byGenre.get(n.topGenre).push(n);
+      });
+      const hulls = [];
+      byGenre.forEach((arr, genre) => {
+        const gcx = d3.mean(arr, n => n.x);
+        const gcy = d3.mean(arr, n => n.y);
+        const maxR = d3.max(arr, n => Math.hypot(n.x - gcx, n.y - gcy) + n.radius) || 24;
+        hulls.push({ genre, cx: gcx, cy: gcy, r: Math.max(46, maxR + 28) });
+      });
+      const hullByG = new Map(hulls.map(h => [h.genre, h]));
+      genreAnchorG.selectAll("circle.genre-halo")
+        .attr("cx", d => hullByG.get(d.genre)?.cx ?? cx)
+        .attr("cy", d => hullByG.get(d.genre)?.cy ?? cy)
+        .attr("r", d => hullByG.get(d.genre)?.r ?? 0);
+      genreAnchorG.selectAll("text.genre-title")
+        .attr("x", d => hullByG.get(d.genre)?.cx ?? cx)
+        .attr("y", d => {
+          const h = hullByG.get(d.genre);
+          return h ? (h.cy - h.r - 10) : cy;
+        });
+    }
+
+    tickCount += 1;
+    if (!fittedOnce && tickCount === 55) {
+      fittedOnce = true;
+      fitToView(true);
+    }
+  });
+
+  if (window._setLastTimelineData) window._setLastTimelineData(yearGenreCounts);
+  if (state.selectedNodeId) {
+    const selN = nodes.find(n => n.artist_id === state.selectedNodeId);
+    if (selN) renderNodeInspector(selN);
+    else resetInspector();
+  } else if (state.selectedEdgeKey) {
+    const selE = links.find(l => l.key === state.selectedEdgeKey);
+    if (selE) renderEdgeInspector(selE);
+    else resetInspector();
+  } else {
+    renderTopList(nodes);
+  }
+  renderTimeline(yearGenreCounts);
+  applyHighlight();
+}
+
+function fitToView(animate = true) {
+  if (!currentNodes.length || !svg || !zoomBehavior) return;
+  const wrap = document.querySelector("main.canvas-wrap").getBoundingClientRect();
+  if (!wrap.width || !wrap.height) return;
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const n of currentNodes) {
+    if (n.x == null || n.y == null) continue;
+    minX = Math.min(minX, n.x - n.radius - 95);
+    maxX = Math.max(maxX, n.x + n.radius + 95);
+    minY = Math.min(minY, n.y - n.radius - 68);
+    maxY = Math.max(maxY, n.y + n.radius + 40);
+  }
+  if (!isFinite(minX)) return;
+  const bw = Math.max(80, maxX - minX);
+  const bh = Math.max(80, maxY - minY);
+  const scale = Math.min(1.6, Math.max(0.28, 0.88 * Math.min(wrap.width / bw, wrap.height / bh)));
+  const tx = wrap.width / 2 - scale * ((minX + maxX) / 2);
+  const ty = wrap.height / 2 - scale * ((minY + maxY) / 2);
+  const t = d3.zoomIdentity.translate(tx, ty).scale(scale);
+  if (animate) {
+    svg.transition().duration(450).call(zoomBehavior.transform, t);
+  } else {
+    svg.call(zoomBehavior.transform, t);
+  }
+}
+
+function nodeName(n) {
+  return typeof n === "object" ? n.name : (artistMap.get(n)?.name || n);
+}
+
+function nodeId(n) {
+  return typeof n === "object" ? n.artist_id : n;
+}
+
+function applyHighlight() {
+  const q = state.search;
+  const selNode = state.selectedNodeId;
+  const selEdge = state.selectedEdgeKey;
+
+  const neighborSet = new Set();
+  if (selNode) {
+    neighborSet.add(selNode);
+    currentLinks.forEach(l => {
+      const s = nodeId(l.source), t = nodeId(l.target);
+      if (s === selNode) neighborSet.add(t);
+      if (t === selNode) neighborSet.add(s);
+    });
+  }
+
+  nodeG.selectAll("circle").attr("opacity", d => {
+    if (q && !d.name.toLowerCase().includes(q)) return 0.15;
+    if (selNode && !neighborSet.has(d.artist_id)) return 0.18;
+    return 1;
+  });
+
+  linkG.selectAll("path").attr("stroke-opacity", d => {
+    const s = nodeId(d.source), t = nodeId(d.target);
+    if (selEdge) return d.key === selEdge ? 0.95 : 0.06;
+    if (selNode) return (s === selNode || t === selNode) ? 0.85 : 0.05;
+    if (q) {
+      const sm = nodeName(d.source).toLowerCase().includes(q);
+      const tm = nodeName(d.target).toLowerCase().includes(q);
+      return (sm || tm) ? 0.75 : 0.05;
+    }
+    const touchesAaron = s === BUNDLE.aaron_id || t === BUNDLE.aaron_id;
+    return touchesAaron ? 0.42 : 0.14;
+  });
+
+  labelG.selectAll("text").attr("opacity", d => {
+    if (d._hovered) return 1;
+    if (q) return d.name.toLowerCase().includes(q) ? 1 : 0.06;
+    if (selNode) return neighborSet.has(d.artist_id) ? 1 : 0.06;
+    if (state.showAllLabels || state.zoomScale >= 1.85) return 0.94;
+    if (d.is_aaron || d.is_core_band || d.projCount >= 4) return 0.95;
+    return 0;
+  });
+}
+
+function renderTopList(nodes) {
+  const el = document.getElementById("top-list");
+  const top = nodes
+    .filter(n => !n.is_aaron)
+    .sort((a, b) => (b.projCount - a.projCount) || (b.trackCount - a.trackCount))
+    .slice(0, 14);
+  if (!top.length) {
+    el.innerHTML = `<div style="color:var(--muted)">No collaborators match current filters.</div>`;
+    return;
+  }
+  el.innerHTML = top.map(n => `
+    <div class="list-item" data-id="${n.artist_id}">
+      <div>
+        <div class="item-title"><span class="dot" style="background:${GENRE_COLORS[n.topGenre]};margin-right:5px;"></span>${n.name}</div>
+        <div class="item-sub">${n.topGenre} · ${n.roles.join(", ")}</div>
+      </div>
+      <div class="item-count">${n.projCount}p / ${n.trackCount}t</div>
+    </div>
+  `).join("");
+  el.querySelectorAll(".list-item").forEach(row => {
+    row.onclick = () => {
+      const n = currentNodes.find(x => x.artist_id === row.dataset.id);
+      if (n) {
+        state.selectedNodeId = n.artist_id;
+        state.selectedEdgeKey = null;
+        renderNodeInspector(n);
+        applyHighlight();
+      }
+    };
+  });
+}
+
+function renderNodeInspector(node) {
+  const insp = document.getElementById("inspector");
+  const nbrLinks = currentLinks
+    .filter(l => nodeId(l.source) === node.artist_id || nodeId(l.target) === node.artist_id)
+    .sort((a, b) => b.projCount - a.projCount || b.trackCount - a.trackCount);
+
+  insp.innerHTML = `
+    <div class="card">
+      <h3>${node.name}</h3>
+      <div style="margin-bottom:6px;">
+        <span class="badge">${node.artist_type}</span>
+        <span class="badge" style="color:${GENRE_COLORS[node.topGenre]}">${node.topGenre}</span>
+        ${node.country ? `<span class="badge">${node.country}</span>` : ""}
+      </div>
+      <div style="color:var(--muted);font-size:12px;">
+        Filtered slice: <b>${node.projCount}</b> project(s), <b>${node.trackCount}</b> track(s)<br/>
+        Roles: ${node.roles.join(", ") || "—"}
+      </div>
+      <div style="margin-top:8px;">
+        <button class="btn" id="clear-sel">Back to Overview</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Collaborations (${nbrLinks.length})</h3>
+      <div id="nbr-list">
+        ${nbrLinks.map(l => {
+          const other = nodeId(l.source) === node.artist_id ? l.target : l.source;
+          return `
+            <div class="list-item" data-edge="${l.key}">
+              <div>
+                <div class="item-title">${nodeName(other)}</div>
+                <div class="item-sub">${[...l.projects.values()].slice(0, 2).map(p => p.title).join(", ")}</div>
+              </div>
+              <div class="item-count">${l.projCount}p / ${l.trackCount}t</div>
+            </div>`;
+        }).join("")}
+      </div>
+    </div>
+  `;
+  document.getElementById("clear-sel").onclick = resetInspector;
+  insp.querySelectorAll("[data-edge]").forEach(row => {
+    row.onclick = () => {
+      const edge = currentLinks.find(l => l.key === row.dataset.edge);
+      if (edge) {
+        state.selectedEdgeKey = edge.key;
+        renderEdgeInspector(edge);
+        applyHighlight();
+      }
+    };
+  });
+}
+
+function renderEdgeInspector(edge) {
+  const insp = document.getElementById("inspector");
+  const projects = [...edge.projects.values()].sort((a, b) => (a.year || 9999) - (b.year || 9999));
+  const uName = nodeName(edge.source);
+  const vName = nodeName(edge.target);
+
+  insp.innerHTML = `
+    <div class="card">
+      <h3>${uName} ↔ ${vName}</h3>
+      <div style="color:var(--muted);margin-bottom:8px;">
+        <b>${edge.projCount}</b> project(s) · <b>${edge.trackCount}</b> shared track(s)
+      </div>
+      <button class="btn" id="clear-sel">Back to Overview</button>
+    </div>
+    <div class="card">
+      <h3>Liner-Note Evidence</h3>
+      ${projects.map(p => `
+        <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+          <div style="font-weight:600;">${p.title} <span style="color:var(--muted);font-weight:400;">(${p.year || "?"})</span></div>
+          <div style="margin:3px 0;">
+            <span class="badge">${p.kind}</span>
+            ${p.genres.map(g => `<span class="badge">${g}</span>`).join("")}
+          </div>
+          <div style="color:var(--muted);font-size:11px;line-height:1.45;">
+            ${p.tracks.slice(0, 6).map(t => `• ${t.title} <i>[${t.uRoles.join("/")} ↔ ${t.vRoles.join("/")}]</i>`).join("<br/>")}
+            ${p.tracks.length > 6 ? `<br/>… +${p.tracks.length - 6} more tracks` : ""}
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+  document.getElementById("clear-sel").onclick = resetInspector;
+}
+
+function resetInspector() {
+  state.selectedNodeId = null;
+  state.selectedEdgeKey = null;
+  const insp = document.getElementById("inspector");
+  insp.innerHTML = `
+    <div class="card">
+      <h3>Inspector</h3>
+      <div style="color:var(--muted);line-height:1.45;">
+        Click any <b>artist node</b> to view their profile and projects, or click any <b>edge</b> to inspect the exact tracks & albums linking two collaborators.
+      </div>
+    </div>
+    <div class="card">
+      <h3>Top Filtered Collaborators</h3>
+      <div id="top-list"></div>
+    </div>
+  `;
+  renderTopList(currentNodes);
+  applyHighlight();
+}
+
+function renderTimeline(yearGenreCounts) {
+  const svgT = d3.select("#timeline");
+  const rect = svgT.node().getBoundingClientRect();
+  const width = rect.width || 600, height = rect.height || 82;
+  svgT.selectAll("*").remove();
+
+  const years = d3.range(1999, 2027);
+  const margin = { top: 6, right: 8, bottom: 18, left: 26 };
+  const innerW = width - margin.left - margin.right;
+  const innerH = height - margin.top - margin.bottom;
+
+  const data = years.map(y => {
+    const gm = yearGenreCounts.get(y);
+    const row = { year: y, total: 0, slices: [] };
+    if (gm) {
+      for (const [g, set] of gm.entries()) {
+        row.slices.push({ genre: g, count: set.size });
+        row.total += set.size;
+      }
+    }
+    return row;
+  });
+
+  const x = d3.scaleBand().domain(years).range([0, innerW]).padding(0.2);
+  const y = d3.scaleLinear().domain([0, Math.max(5, d3.max(data, d => d.total) || 5)]).range([innerH, 0]);
+  const g = svgT.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+  data.forEach(d => {
+    const inRange = d.year >= state.yearMin && d.year <= state.yearMax;
+    let yCursor = innerH;
+    d.slices.forEach(s => {
+      const h = innerH - y(s.count);
+      yCursor -= h;
+      g.append("rect")
+        .attr("x", x(d.year))
+        .attr("y", yCursor)
+        .attr("width", x.bandwidth())
+        .attr("height", Math.max(0, h))
+        .attr("fill", GENRE_COLORS[s.genre] || "#64748b")
+        .attr("opacity", inRange ? 0.92 : 0.22)
+        .style("cursor", "pointer")
+        .on("click", () => {
+          state.yearMin = d.year;
+          state.yearMax = d.year;
+          document.getElementById("year-min").value = d.year;
+          document.getElementById("year-max").value = d.year;
+          syncEraHighlight();
+          updateGraph();
+        });
+    });
+  });
+
+  const axis = d3.axisBottom(x).tickValues(years.filter(yr => yr % 5 === 0));
+  g.append("g")
+    .attr("transform", `translate(0,${innerH})`)
+    .call(axis)
+    .selectAll("text, line, path")
+    .attr("stroke", "#475569")
+    .attr("fill", "#9aa4b8")
+    .style("font-size", "10px");
+
+  const totalProjects = d3.sum(data.filter(d => d.year >= state.yearMin && d.year <= state.yearMax), d => d.total);
+  document.getElementById("timeline-note").textContent = `${totalProjects} release-group/year entries in window`;
+}
+
+function showTooltip(ev, html) {
+  const tip = document.getElementById("tooltip");
+  tip.innerHTML = html;
+  tip.style.display = "block";
+  moveTooltip(ev);
+}
+function moveTooltip(ev) {
+  const tip = document.getElementById("tooltip");
+  tip.style.left = `${ev.clientX + 12}px`;
+  tip.style.top = `${ev.clientY + 12}px`;
+}
+function hideTooltip() {
+  document.getElementById("tooltip").style.display = "none";
+}
+
+(async function boot() {
+  BUNDLE = await loadBundle();
+  artistMap = new Map(BUNDLE.artists.map(a => [a.artist_id, a]));
+  workMap = new Map(BUNDLE.works.map(w => [w.work_id, w]));
+  initUI();
+  updateGraph();
+})();
+</script>
+</body>
+</html>
