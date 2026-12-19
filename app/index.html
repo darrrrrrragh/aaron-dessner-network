@@ -78,13 +78,28 @@
     }
     .header-stats {
       display: flex;
-      gap: 14px;
+      align-items: center;
+      gap: 12px;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
       font-size: 12px;
       flex-shrink: 0;
     }
     .header-stats b { color: var(--text); }
+    .year-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 11.5px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .year-pill:hover { background: rgba(245, 158, 11, 0.28); }
 
     aside.left {
       grid-column: 1;
@@ -579,14 +594,22 @@
         height: 100dvh;
       }
       header {
-        height: 46px;
+        min-height: 44px;
+        height: auto;
         flex-shrink: 0;
-        padding: 0 12px;
+        flex-wrap: wrap;
+        padding: 6px 12px;
+        gap: 4px 10px;
       }
       .brand span { display: none; }
       .brand h1 { font-size: 14px; }
       .header-stats {
-        gap: 9px;
+        gap: 8px;
+        font-size: 11px;
+        flex-wrap: wrap;
+      }
+      .year-pill {
+        padding: 1px 7px;
         font-size: 11px;
       }
       main.canvas-wrap {
@@ -698,6 +721,7 @@
       <span>MusicBrainz Liner-Note Bipartite Projection</span>
     </div>
     <div class="header-stats">
+      <button type="button" class="year-pill" id="header-years" title="Click to adjust time window">2020–2026</button>
       <span>Artists: <b id="stat-nodes">0</b></span>
       <span>Edges: <b id="stat-edges">0</b></span>
       <span>Works: <b id="stat-works">0</b></span>
@@ -926,7 +950,7 @@ function showInspectorDrawer() {
   } else {
     layoutEl.classList.remove("hide-right");
   }
-  updateToggleButtonLabels();
+  updateSelectionBar();
 }
 
 function updateSelectionBar() {
@@ -1016,9 +1040,13 @@ function syncDualSliderUI() {
 }
 
 function syncEraHighlight() {
+  const rangeText = state.yearMin === state.yearMax
+    ? `${state.yearMin}`
+    : `${state.yearMin}–${state.yearMax}`;
   document.getElementById("min-yr-val").textContent = state.yearMin;
   document.getElementById("max-yr-val").textContent = state.yearMax;
   document.getElementById("year-label").textContent = `${state.yearMin} – ${state.yearMax}`;
+  document.getElementById("header-years").textContent = rangeText;
   syncDualSliderUI();
   const btns = document.querySelectorAll("#era-presets .era-btn");
   ERA_PRESETS.forEach((era, i) => {
@@ -1272,6 +1300,15 @@ function initUI() {
   expandBtn.onclick = () => {
     const expanded = layoutEl.classList.toggle("expand-right");
     expandBtn.textContent = expanded ? "Compact" : "Expand";
+  };
+  document.getElementById("header-years").onclick = () => {
+    if (isMobileView()) {
+      layoutEl.classList.remove("open-right");
+      layoutEl.classList.add("open-left");
+    } else {
+      layoutEl.classList.remove("hide-left");
+    }
+    updateToggleButtonLabels();
   };
   document.getElementById("btn-open-inspector").onclick = () => showInspectorDrawer();
   document.getElementById("btn-clear-selection").onclick = () => resetInspector();
