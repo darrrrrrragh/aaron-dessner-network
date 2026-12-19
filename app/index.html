@@ -524,6 +524,29 @@
     }
     .legend-item { display: flex; align-items: center; gap: 5px; }
 
+    .empty-state {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(23, 26, 35, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      max-width: 340px;
+      width: calc(100% - 32px);
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 7;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+    .empty-state.visible { display: flex; }
+    .empty-state h4 { margin: 0; font-size: 14px; color: var(--text); }
+    .empty-state p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .empty-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+
     .card {
       background: var(--panel-2);
       border: 1px solid var(--border);
@@ -811,6 +834,7 @@
       <button class="btn" id="btn-toggle-right">Inspector</button>
     </div>
     <svg id="graph"></svg>
+    <div class="empty-state" id="empty-state"></div>
     <div class="legend" id="legend"></div>
     <div class="selection-bar" id="selection-bar">
       <div class="selection-summary" id="selection-summary"></div>
@@ -1886,9 +1910,87 @@ function updateGraph() {
     renderTopList(nodes);
   }
   renderTimeline(yearGenreCounts);
+  renderEmptyState(nodes);
   if (state.search) renderSearchDropdown();
   applyHighlight();
   updateSelectionBar();
+}
+
+function renderEmptyState(nodes) {
+  const el = document.getElementById("empty-state");
+  if (!el) return;
+  if (nodes.length > 0) {
+    el.classList.remove("visible");
+    el.innerHTML = "";
+    return;
+  }
+
+  // Inspect whether relaxing roles (e.g. Band Member) or minProjects unlocks works in the current window
+  let anyRoleWorks = 0;
+  let needsBandMember = false;
+  let needsTechnical = false;
+  const sampleTitles = new Set();
+  for (const c of BUNDLE.credits) {
+    const w = workMap.get(c.work_id);
+    if (!w || w.year == null || w.year < state.yearMin || w.year > state.yearMax) continue;
+    if (state.excludeLiveComp && (w.release_kind === "Live" || w.release_kind === "Compilation")) continue;
+    if (!w.macro_genres.some(g => state.genres.has(g))) continue;
+    anyRoleWorks++;
+    sampleTitles.add(w.rg_title);
+    if (c.role_bucket === "band_member" && !state.roles.has("band_member")) needsBandMember = true;
+    if (c.role_bucket === "technical" && !state.roles.has("technical")) needsTechnical = true;
+  }
+
+  const yrText = state.yearMin === state.yearMax ? `${state.yearMin}` : `${state.yearMin}–${state.yearMax}`;
+  let msg = `No collaborator links match the current filters in ${yrText}.`;
+  const actions = [];
+
+  if (anyRoleWorks > 0 && (needsBandMember || needsTechnical)) {
+    const needed = [];
+    if (needsBandMember) needed.push("Band Member");
+    if (needsTechnical) needed.push("Mix / Recording / Eng.");
+    const ex = [...sampleTitles].slice(0, 2).join(", ");
+    msg = `Works in ${yrText} (${ex}) exist, but only have ${needed.join(" / ")} credits rather than producer or performer links.`;
+    if (needsBandMember) actions.push(`<button class="btn active" id="empty-enable-band">Enable Band Member</button>`);
+    if (needsTechnical) actions.push(`<button class="btn" id="empty-enable-tech">Enable Mix / Eng.</button>`);
+  } else if (state.minProjects > 1) {
+    msg = `No collaborators in ${yrText} have ${state.minProjects}+ projects.`;
+    actions.push(`<button class="btn active" id="empty-reset-minproj">Set Min Projects to 1+</button>`);
+  }
+  actions.push(`<button class="btn" id="empty-all-years">Show All Years</button>`);
+
+  el.innerHTML = `
+    <h4>No graph data for ${yrText}</h4>
+    <p>${msg}</p>
+    <div class="empty-actions">${actions.join("")}</div>
+  `;
+  el.classList.add("visible");
+
+  const bandBtn = document.getElementById("empty-enable-band");
+  if (bandBtn) bandBtn.onclick = () => {
+    state.roles.add("band_member");
+    syncRolePills();
+    updateGraph();
+  };
+  const techBtn = document.getElementById("empty-enable-tech");
+  if (techBtn) techBtn.onclick = () => {
+    state.roles.add("technical");
+    syncRolePills();
+    updateGraph();
+  };
+  const mpBtn = document.getElementById("empty-reset-minproj");
+  if (mpBtn) mpBtn.onclick = () => {
+    state.minProjects = 1;
+    document.getElementById("min-projects").value = 1;
+    document.getElementById("min-proj-label").textContent = "1+";
+    updateGraph();
+  };
+  document.getElementById("empty-all-years").onclick = () => {
+    state.yearMin = YEAR_BOUND_MIN;
+    state.yearMax = YEAR_BOUND_MAX;
+    syncEraHighlight();
+    updateGraph();
+  };
 }
 
 function fitToView(animate = true) {
