@@ -457,6 +457,39 @@
       color: var(--text);
     }
 
+    /* Non-blocking floating selection pill shown when a node/edge is selected */
+    .selection-bar {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(23, 26, 35, 0.94);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--text);
+      z-index: 9;
+      max-width: calc(100% - 20px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(6px);
+    }
+    .selection-bar.visible { display: flex; }
+    .selection-summary {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .selection-summary b { color: var(--text); }
+    .selection-meta { color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .btn-sm { padding: 3px 8px; font-size: 11px; }
+
     .legend {
       position: absolute;
       bottom: 10px;
@@ -535,7 +568,7 @@
     }
 
     /* Responsive simplified mobile & narrow-tablet layout */
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .layout,
       .layout.hide-left,
       .layout.hide-right,
@@ -558,11 +591,14 @@
       }
       main.canvas-wrap {
         flex: 1 1 auto;
-        min-height: 0;
+        min-height: 180px;
       }
       section.timeline-bar {
         flex: 0 0 auto;
         padding: 4px 10px 6px;
+      }
+      .layout.open-right section.timeline-bar {
+        display: none;
       }
       .timeline-head { font-size: 10px; }
       svg#timeline { height: 54px; }
@@ -595,8 +631,17 @@
         gap: 4px 8px;
         font-size: 10px;
       }
+      main.canvas-wrap.has-selection .legend {
+        display: none;
+      }
+      .selection-bar {
+        bottom: 8px;
+        left: 8px;
+        right: 8px;
+        justify-content: space-between;
+      }
 
-      /* Drawers closed by default on mobile; open via .open-left / .open-right */
+      /* Filters slides in as a left drawer */
       aside.left,
       .layout.hide-left aside.left {
         display: flex;
@@ -615,30 +660,31 @@
         transform: translateX(0);
       }
 
+      /* Inspector docks cleanly below the graph (split view) so it never blocks nodes/lines */
       aside.right,
       .layout.hide-right aside.right {
-        display: flex;
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        top: auto;
-        max-height: 68dvh;
+        display: none;
+        position: relative;
+        flex: 0 0 38dvh;
+        width: 100%;
+        max-height: 44dvh;
         border-left: none;
         border-top: 1px solid var(--border);
-        border-radius: 14px 14px 0 0;
-        z-index: 40;
-        transform: translateY(105%);
-        transition: transform 0.2s ease;
-        box-shadow: 0 -8px 28px rgba(0,0,0,0.55);
+        border-radius: 0;
+        z-index: 15;
+        transform: none;
+        box-shadow: none;
       }
       .layout.open-right aside.right,
       .layout.hide-right.open-right aside.right {
-        transform: translateY(0);
+        display: flex;
+      }
+      .layout.open-right.expand-right aside.right {
+        flex: 0 0 58dvh;
+        max-height: 60dvh;
       }
       .drawer-head { display: flex; }
-      .layout.open-left .drawer-backdrop,
-      .layout.open-right .drawer-backdrop {
+      .layout.open-left .drawer-backdrop {
         display: block;
       }
     }
@@ -742,12 +788,22 @@
     </div>
     <svg id="graph"></svg>
     <div class="legend" id="legend"></div>
+    <div class="selection-bar" id="selection-bar">
+      <div class="selection-summary" id="selection-summary"></div>
+      <div style="display:flex;gap:5px;flex-shrink:0;">
+        <button class="btn btn-sm active" id="btn-open-inspector">Inspect</button>
+        <button class="btn btn-sm" id="btn-clear-selection" title="Clear selection">×</button>
+      </div>
+    </div>
   </main>
 
   <aside class="right" id="inspector-drawer">
     <div class="drawer-head">
       <strong>Inspector</strong>
-      <button class="btn" id="btn-close-right">Close</button>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-sm" id="btn-expand-right">Expand</button>
+        <button class="btn btn-sm" id="btn-close-right">Close</button>
+      </div>
     </div>
     <div id="inspector">
       <div class="card">
@@ -859,29 +915,74 @@ function matchesArtistQuery(artist, normQ) {
 }
 
 function isMobileView() {
-  return window.matchMedia("(max-width: 900px)").matches;
+  return window.matchMedia("(max-width: 960px)").matches;
 }
 
-function openInspectorIfMobile() {
+function showInspectorDrawer() {
+  const layoutEl = document.querySelector(".layout");
   if (isMobileView()) {
-    const layoutEl = document.querySelector(".layout");
     layoutEl.classList.remove("open-left");
     layoutEl.classList.add("open-right");
+  } else {
+    layoutEl.classList.remove("hide-right");
   }
+  updateToggleButtonLabels();
+}
+
+function updateSelectionBar() {
+  const bar = document.getElementById("selection-bar");
+  const summary = document.getElementById("selection-summary");
+  const canvasWrap = document.querySelector("main.canvas-wrap");
+  const openBtn = document.getElementById("btn-open-inspector");
+  const layoutEl = document.querySelector(".layout");
+
+  let html = "";
+  if (state.selectedNodeId) {
+    const n = currentNodes.find(x => x.artist_id === state.selectedNodeId);
+    if (n) {
+      const col = n.is_aaron ? "#f59e0b" : (GENRE_COLORS[n.topGenre] || "#64748b");
+      html = `<span class="dot" style="background:${col}"></span><b>${n.name}</b><span class="selection-meta">${n.projCount}p / ${n.trackCount}t</span>`;
+    }
+  } else if (state.selectedEdgeKey) {
+    const e = currentLinks.find(l => l.key === state.selectedEdgeKey);
+    if (e) {
+      html = `<b>${nodeName(e.source)} ↔ ${nodeName(e.target)}</b><span class="selection-meta">${e.projCount}p / ${e.trackCount}t</span>`;
+    }
+  }
+
+  const hasSel = Boolean(html);
+  canvasWrap.classList.toggle("has-selection", hasSel);
+  if (!hasSel) {
+    bar.classList.remove("visible");
+    summary.innerHTML = "";
+    updateToggleButtonLabels();
+    return;
+  }
+
+  summary.innerHTML = html;
+  const inspectorVisible = isMobileView()
+    ? layoutEl.classList.contains("open-right")
+    : !layoutEl.classList.contains("hide-right");
+  openBtn.style.display = inspectorVisible ? "none" : "inline-block";
+  bar.classList.add("visible");
+  updateToggleButtonLabels();
 }
 
 function updateToggleButtonLabels() {
   const layoutEl = document.querySelector(".layout");
   const leftBtn = document.getElementById("btn-toggle-left");
   const rightBtn = document.getElementById("btn-toggle-right");
+  const hasSel = Boolean(state.selectedNodeId || state.selectedEdgeKey);
   if (isMobileView()) {
     leftBtn.textContent = "Filters";
-    rightBtn.textContent = "Inspector";
+    const rightOpen = layoutEl.classList.contains("open-right");
+    rightBtn.textContent = (!rightOpen && hasSel) ? "Inspector •" : "Inspector";
     leftBtn.classList.toggle("active", layoutEl.classList.contains("open-left"));
-    rightBtn.classList.toggle("active", layoutEl.classList.contains("open-right"));
+    rightBtn.classList.toggle("active", rightOpen);
   } else {
     leftBtn.textContent = layoutEl.classList.contains("hide-left") ? "Show Filters" : "Hide Filters";
-    rightBtn.textContent = layoutEl.classList.contains("hide-right") ? "Show Inspector" : "Hide Inspector";
+    const rightHidden = layoutEl.classList.contains("hide-right");
+    rightBtn.textContent = rightHidden ? (hasSel ? "Show Inspector •" : "Show Inspector") : "Hide Inspector";
     leftBtn.classList.remove("active");
     rightBtn.classList.remove("active");
   }
@@ -1134,15 +1235,20 @@ function initUI() {
   const layoutEl = document.querySelector(".layout");
   const leftBtn = document.getElementById("btn-toggle-left");
   const rightBtn = document.getElementById("btn-toggle-right");
-  const closeDrawers = () => {
-    layoutEl.classList.remove("open-left", "open-right");
+  const expandBtn = document.getElementById("btn-expand-right");
+  const closeLeft = () => {
+    layoutEl.classList.remove("open-left");
     updateToggleButtonLabels();
+  };
+  const closeRight = () => {
+    layoutEl.classList.remove("open-right", "expand-right");
+    expandBtn.textContent = "Expand";
+    updateSelectionBar();
   };
 
   leftBtn.onclick = () => {
     if (isMobileView()) {
       const opening = !layoutEl.classList.contains("open-left");
-      layoutEl.classList.remove("open-right");
       layoutEl.classList.toggle("open-left", opening);
     } else {
       layoutEl.classList.toggle("hide-left");
@@ -1154,16 +1260,26 @@ function initUI() {
       const opening = !layoutEl.classList.contains("open-right");
       layoutEl.classList.remove("open-left");
       layoutEl.classList.toggle("open-right", opening);
+      if (!opening) {
+        layoutEl.classList.remove("expand-right");
+        expandBtn.textContent = "Expand";
+      }
     } else {
       layoutEl.classList.toggle("hide-right");
     }
-    updateToggleButtonLabels();
+    updateSelectionBar();
   };
-  document.getElementById("btn-close-left").onclick = closeDrawers;
-  document.getElementById("btn-close-right").onclick = closeDrawers;
-  document.getElementById("drawer-backdrop").onclick = closeDrawers;
+  expandBtn.onclick = () => {
+    const expanded = layoutEl.classList.toggle("expand-right");
+    expandBtn.textContent = expanded ? "Compact" : "Expand";
+  };
+  document.getElementById("btn-open-inspector").onclick = () => showInspectorDrawer();
+  document.getElementById("btn-clear-selection").onclick = () => resetInspector();
+  document.getElementById("btn-close-left").onclick = closeLeft;
+  document.getElementById("btn-close-right").onclick = closeRight;
+  document.getElementById("drawer-backdrop").onclick = closeLeft;
   updateToggleButtonLabels();
-  window.addEventListener("resize", updateToggleButtonLabels);
+  window.addEventListener("resize", updateSelectionBar);
 
   let lastYearGenreCounts = null;
   window._redrawOnResize = () => {
@@ -1311,8 +1427,8 @@ function focusArtistFromSearch(aid) {
     const node = currentNodes.find(n => n.artist_id === aid);
     if (node) renderNodeInspector(node);
     applyHighlight();
+    updateSelectionBar();
   }
-  openInspectorIfMobile();
 }
 
 function buildFilteredProjection() {
@@ -1602,7 +1718,7 @@ function updateGraph() {
       state.selectedNodeId = null;
       renderEdgeInspector(d);
       applyHighlight();
-      openInspectorIfMobile();
+      updateSelectionBar();
     });
   const linkMerged = linkEnter.merge(linkSel)
     .attr("stroke", d => GENRE_COLORS[d.topGenre] || "#475569")
@@ -1639,7 +1755,7 @@ function updateGraph() {
       state.selectedEdgeKey = null;
       renderNodeInspector(d);
       applyHighlight();
-      openInspectorIfMobile();
+      updateSelectionBar();
     });
   const nodeMerged = nodeEnter.merge(nodeSel)
     .attr("r", d => d.radius)
@@ -1732,6 +1848,7 @@ function updateGraph() {
   renderTimeline(yearGenreCounts);
   if (state.search) renderSearchDropdown();
   applyHighlight();
+  updateSelectionBar();
 }
 
 function fitToView(animate = true) {
@@ -1840,6 +1957,7 @@ function renderTopList(nodes) {
         state.selectedEdgeKey = null;
         renderNodeInspector(n);
         applyHighlight();
+        updateSelectionBar();
       }
     };
   });
@@ -1891,8 +2009,10 @@ function renderNodeInspector(node) {
       const edge = currentLinks.find(l => l.key === row.dataset.edge);
       if (edge) {
         state.selectedEdgeKey = edge.key;
+        state.selectedNodeId = null;
         renderEdgeInspector(edge);
         applyHighlight();
+        updateSelectionBar();
       }
     };
   });
@@ -1950,6 +2070,7 @@ function resetInspector() {
   `;
   renderTopList(currentNodes);
   applyHighlight();
+  updateSelectionBar();
 }
 
 function renderTimeline(yearGenreCounts) {
