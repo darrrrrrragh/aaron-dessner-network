@@ -1671,25 +1671,28 @@ function updateGraph() {
     }
   });
   const activeGenres = GENRE_SECTORS.filter(g => (activeGenreCounts.get(g) || 0) > 0);
+  const useGenreClusters = state.groupByGenre && activeGenres.length > 1;
   const anchorMap = new Map();
   genreAnchorG.selectAll("*").remove();
 
   if (state.groupByGenre && activeGenres.length > 0) {
-    const weights = activeGenres.map(g => Math.max(1.2, Math.sqrt(activeGenreCounts.get(g) || 1)));
-    const totalW = weights.reduce((a, b) => a + b, 0);
-    let cursorAng = -Math.PI * 0.72;
-    const ringRadius = 330;
+    if (useGenreClusters) {
+      const weights = activeGenres.map(g => Math.max(1.2, Math.sqrt(activeGenreCounts.get(g) || 1)));
+      const totalW = weights.reduce((a, b) => a + b, 0);
+      let cursorAng = -Math.PI * 0.72;
+      const ringRadius = 330;
 
-    activeGenres.forEach((g, idx) => {
-      const span = (weights[idx] / totalW) * Math.PI * 2;
-      const midAng = cursorAng + span / 2;
-      cursorAng += span;
-      const dist = ringRadius + (activeGenreCounts.get(g) > 12 ? 30 : 0);
-      anchorMap.set(g, {
-        x: cx + Math.cos(midAng) * dist,
-        y: cy + Math.sin(midAng) * dist,
+      activeGenres.forEach((g, idx) => {
+        const span = (weights[idx] / totalW) * Math.PI * 2;
+        const midAng = cursorAng + span / 2;
+        cursorAng += span;
+        const dist = ringRadius + (activeGenreCounts.get(g) > 12 ? 30 : 0);
+        anchorMap.set(g, {
+          x: cx + Math.cos(midAng) * dist,
+          y: cy + Math.sin(midAng) * dist,
+        });
       });
-    });
+    }
 
     const hullData = activeGenres.map(g => ({ genre: g }));
     genreAnchorG.selectAll("circle.genre-halo")
@@ -1721,20 +1724,20 @@ function updateGraph() {
   simulation = d3.forceSimulation(nodes)
     .force("link", d3.forceLink(links).id(d => d.artist_id).distance(d => {
       const touchesAaron = d.source.is_aaron || d.target.is_aaron || d.source === BUNDLE.aaron_id || d.target === BUNDLE.aaron_id;
-      if (state.groupByGenre) return touchesAaron ? 260 : 95;
+      if (useGenreClusters) return touchesAaron ? 260 : 95;
       return touchesAaron ? Math.max(130, 300 - Math.sqrt(d.weight) * 24) : 145;
     }).strength(d => {
-      if (state.groupByGenre) {
+      if (useGenreClusters) {
         const touchesAaron = d.source.is_aaron || d.target.is_aaron || d.source === BUNDLE.aaron_id || d.target === BUNDLE.aaron_id;
         return touchesAaron ? 0.03 : 0.14;
       }
       return Math.min(0.6, 0.06 + d.projCount * 0.035);
     }))
-    .force("charge", d3.forceManyBody().strength(d => d.is_aaron ? -900 : (state.groupByGenre ? -220 : -340)))
-    .force("collide", d3.forceCollide().radius(d => d.radius + (state.groupByGenre ? 26 : 20)))
+    .force("charge", d3.forceManyBody().strength(d => d.is_aaron ? -900 : (useGenreClusters ? -220 : -340)))
+    .force("collide", d3.forceCollide().radius(d => d.radius + (useGenreClusters ? 26 : 20)))
     .force("center", d3.forceCenter(cx, cy).strength(0.04));
 
-  if (state.groupByGenre) {
+  if (useGenreClusters) {
     simulation
       .force("x", d3.forceX(d => d.is_aaron ? cx : (anchorMap.get(d.topGenre)?.x ?? cx)).strength(d => d.is_aaron ? 0 : 0.55))
       .force("y", d3.forceY(d => d.is_aaron ? cy : (anchorMap.get(d.topGenre)?.y ?? cy)).strength(d => d.is_aaron ? 0 : 0.55));
