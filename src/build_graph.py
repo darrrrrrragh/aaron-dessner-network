@@ -635,7 +635,14 @@ def main() -> None:
             if inferred:
                 w["macro_genres"] = [g for g, _ in inferred.most_common(2)]
 
-    # Also update works whose genres were Uncategorized from their primary artist's genres if available
+    # Recompute artist_work_genres after work genre inference so non-primary collaborators inherit them
+    artist_work_genres = defaultdict(Counter)
+    for c in credit_rows:
+        w = work_lookup[c["work_id"]]
+        for mg in w["macro_genres"]:
+            if mg != "Uncategorized":
+                artist_work_genres[c["artist_id"]][mg] += 1
+
     artist_rows: list[dict[str, Any]] = []
     for aid in sorted(artists_in_credits):
         a = artists[aid]
@@ -649,6 +656,7 @@ def main() -> None:
                 "name": a["name"],
                 "artist_type": a["type"],
                 "country": a["country"],
+                "disambiguation": a["disambiguation"],
                 "is_aaron": aid == AARON_MBID,
                 "is_core_band": a["is_core_band"],
                 "raw_genres": raw_ag,

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aaron Dessner — Collaboration Network Explorer</title>
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
   <style>
@@ -26,50 +26,63 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       font-size: 13px;
       overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
+
     .layout {
       display: grid;
-      grid-template-columns: 270px 1fr 290px;
-      grid-template-rows: 52px 1fr 112px;
+      grid-template-columns: 264px 1fr 284px;
+      grid-template-rows: 50px 1fr 98px;
       height: 100vh;
+      height: 100dvh;
     }
-    .layout.hide-left { grid-template-columns: 0px 1fr 290px; }
-    .layout.hide-right { grid-template-columns: 270px 1fr 0px; }
+    .layout.hide-left { grid-template-columns: 0px 1fr 284px; }
+    .layout.hide-right { grid-template-columns: 264px 1fr 0px; }
     .layout.hide-left.hide-right { grid-template-columns: 0px 1fr 0px; }
     .layout.hide-left aside.left,
     .layout.hide-right aside.right {
       display: none;
     }
+
     header {
       grid-column: 1 / -1;
       grid-row: 1;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 18px;
+      gap: 12px;
+      padding: 0 16px;
       background: var(--panel);
       border-bottom: 1px solid var(--border);
+      z-index: 20;
     }
     .brand {
       display: flex;
       align-items: baseline;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
     }
     .brand h1 {
       margin: 0;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 650;
       letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .brand span {
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11.5px;
+      white-space: nowrap;
     }
     .header-stats {
       display: flex;
-      gap: 18px;
+      gap: 14px;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      flex-shrink: 0;
     }
     .header-stats b { color: var(--text); }
 
@@ -79,11 +92,11 @@
       min-width: 0;
       background: var(--panel);
       border-right: 1px solid var(--border);
-      padding: 14px;
+      padding: 12px 14px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
     }
     aside.right {
       grid-column: 3;
@@ -91,12 +104,27 @@
       min-width: 0;
       background: var(--panel);
       border-left: 1px solid var(--border);
-      padding: 14px;
+      padding: 12px 14px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
+    .drawer-head {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2px;
+    }
+    .drawer-head strong {
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
     main.canvas-wrap {
       grid-column: 2;
       grid-row: 2;
@@ -111,6 +139,7 @@
       height: 100%;
       display: block;
       cursor: grab;
+      touch-action: none;
     }
     svg#graph:active { cursor: grabbing; }
 
@@ -120,21 +149,27 @@
       min-width: 0;
       background: var(--panel);
       border-top: 1px solid var(--border);
-      padding: 8px 14px 10px;
+      padding: 6px 14px 8px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
     .timeline-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       color: var(--muted);
       font-size: 11px;
     }
+    .timeline-head span:first-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     svg#timeline {
       width: 100%;
-      height: 82px;
+      height: 70px;
       display: block;
     }
 
@@ -156,7 +191,7 @@
     input[type="text"], select {
       width: 100%;
       padding: 7px 10px;
-      border-radius: 6px;
+      border-radius: 7px;
       border: 1px solid var(--border);
       background: var(--panel-2);
       color: var(--text);
@@ -174,7 +209,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 8px;
+      padding: 4px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--panel-2);
@@ -212,6 +247,7 @@
       font-size: 11px;
       cursor: pointer;
       text-align: left;
+      line-height: 1.25;
     }
     .era-btn:hover { color: var(--text); border-color: #4b556b; }
     .era-btn.active {
@@ -220,11 +256,82 @@
       color: var(--text);
     }
 
-    .range-row {
+    /* Single dual-thumb year range slider */
+    .dual-range-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 2px;
+    }
+    .dual-range {
+      position: relative;
+      height: 24px;
       display: flex;
       align-items: center;
-      gap: 8px;
     }
+    .dual-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 5px;
+      border-radius: 999px;
+      background: #283044;
+    }
+    .dual-fill {
+      position: absolute;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .dual-range input[type="range"] {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      margin: 0;
+      background: transparent;
+      pointer-events: none;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 24px;
+    }
+    .dual-range input[type="range"]::-webkit-slider-runnable-track {
+      height: 5px;
+      background: transparent;
+    }
+    .dual-range input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      pointer-events: auto;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #0f1117;
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.5);
+      cursor: pointer;
+      margin-top: -5.5px;
+    }
+    .dual-range input[type="range"]::-moz-range-track {
+      height: 5px;
+      background: transparent;
+    }
+    .dual-range input[type="range"]::-moz-range-thumb {
+      pointer-events: auto;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #0f1117;
+      cursor: pointer;
+    }
+    .dual-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
     input[type="range"] {
       width: 100%;
       accent-color: var(--accent);
@@ -234,50 +341,138 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 0;
+      padding: 3px 0;
       color: var(--text);
       font-size: 12px;
+      cursor: pointer;
     }
     .toggle-row input { cursor: pointer; accent-color: var(--accent); }
 
+    /* Top floating canvas toolbar */
     .overlay-controls {
       position: absolute;
-      top: 12px;
-      left: 12px;
+      top: 10px;
+      left: 10px;
+      right: 10px;
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
-      z-index: 5;
+      z-index: 8;
+      pointer-events: none;
     }
+    .overlay-controls > * {
+      pointer-events: auto;
+    }
+    .search-box {
+      position: relative;
+      flex: 1 1 170px;
+      max-width: 240px;
+      min-width: 135px;
+    }
+    .search-box input {
+      background: rgba(23, 26, 35, 0.92);
+      padding: 5px 26px 5px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+      backdrop-filter: blur(6px);
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      padding: 2px 4px;
+      display: none;
+    }
+    .search-results {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      min-width: 240px;
+      max-height: 270px;
+      overflow-y: auto;
+      background: rgba(23, 26, 35, 0.98);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      z-index: 30;
+      display: none;
+    }
+    .search-item {
+      padding: 7px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: var(--panel-2); }
+    .search-item-title {
+      font-weight: 600;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      align-items: center;
+    }
+    .search-item-sub {
+      color: var(--muted);
+      font-size: 10.5px;
+      margin-top: 2px;
+    }
+    .search-tag {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.08);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .search-tag.in-view {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
     .btn {
       padding: 5px 10px;
-      border-radius: 6px;
+      border-radius: 7px;
       border: 1px solid var(--border);
-      background: rgba(23, 26, 35, 0.9);
+      background: rgba(23, 26, 35, 0.92);
       color: var(--text);
       cursor: pointer;
       font-size: 11.5px;
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
     }
     .btn:hover { border-color: var(--accent); }
     .btn.active {
       border-color: var(--accent);
-      background: var(--accent-soft);
+      background: rgba(45, 34, 16, 0.94);
       color: var(--text);
     }
 
     .legend {
       position: absolute;
-      bottom: 12px;
-      left: 12px;
+      bottom: 10px;
+      left: 10px;
       background: rgba(23, 26, 35, 0.88);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 6px 10px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 6px 10px;
       font-size: 11px;
       color: var(--muted);
       pointer-events: none;
+      max-width: calc(100% - 20px);
+      backdrop-filter: blur(6px);
     }
     .legend-item { display: flex; align-items: center; gap: 5px; }
 
@@ -289,7 +484,7 @@
     }
     .card h3 {
       margin: 0 0 6px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 650;
     }
     .badge {
@@ -329,6 +524,124 @@
       max-width: 260px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.4);
     }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 9, 14, 0.62);
+      z-index: 35;
+      backdrop-filter: blur(2px);
+    }
+
+    /* Responsive simplified mobile & narrow-tablet layout */
+    @media (max-width: 900px) {
+      .layout,
+      .layout.hide-left,
+      .layout.hide-right,
+      .layout.hide-left.hide-right {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        height: 100dvh;
+      }
+      header {
+        height: 46px;
+        flex-shrink: 0;
+        padding: 0 12px;
+      }
+      .brand span { display: none; }
+      .brand h1 { font-size: 14px; }
+      .header-stats {
+        gap: 9px;
+        font-size: 11px;
+      }
+      main.canvas-wrap {
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+      section.timeline-bar {
+        flex: 0 0 auto;
+        padding: 4px 10px 6px;
+      }
+      .timeline-head { font-size: 10px; }
+      svg#timeline { height: 54px; }
+
+      .overlay-controls {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        gap: 5px;
+      }
+      .search-box {
+        order: -1;
+        flex: 1 1 100%;
+        max-width: none;
+      }
+      .search-results {
+        max-height: 220px;
+      }
+      .btn {
+        padding: 6px 9px;
+        font-size: 11.5px;
+      }
+      #btn-reheat { display: none; }
+
+      .legend {
+        bottom: 8px;
+        left: 8px;
+        right: 8px;
+        padding: 5px 8px;
+        gap: 4px 8px;
+        font-size: 10px;
+      }
+
+      /* Drawers closed by default on mobile; open via .open-left / .open-right */
+      aside.left,
+      .layout.hide-left aside.left {
+        display: flex;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: min(86vw, 320px);
+        z-index: 40;
+        transform: translateX(-105%);
+        transition: transform 0.2s ease;
+        box-shadow: 8px 0 28px rgba(0,0,0,0.55);
+      }
+      .layout.open-left aside.left,
+      .layout.hide-left.open-left aside.left {
+        transform: translateX(0);
+      }
+
+      aside.right,
+      .layout.hide-right aside.right {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: auto;
+        max-height: 68dvh;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        border-radius: 14px 14px 0 0;
+        z-index: 40;
+        transform: translateY(105%);
+        transition: transform 0.2s ease;
+        box-shadow: 0 -8px 28px rgba(0,0,0,0.55);
+      }
+      .layout.open-right aside.right,
+      .layout.hide-right.open-right aside.right {
+        transform: translateY(0);
+      }
+      .drawer-head { display: flex; }
+      .layout.open-left .drawer-backdrop,
+      .layout.open-right .drawer-backdrop {
+        display: block;
+      }
+    }
   </style>
 </head>
 <body>
@@ -345,25 +658,29 @@
     </div>
   </header>
 
-  <aside class="left">
-    <div class="ctrl-group">
-      <div class="ctrl-label">Find Artist</div>
-      <input type="text" id="search-input" placeholder="e.g. Taylor Swift, Justin Vernon..." />
+  <aside class="left" id="filters-drawer">
+    <div class="drawer-head">
+      <strong>Filters</strong>
+      <button class="btn" id="btn-close-left">Done</button>
     </div>
 
     <div class="ctrl-group">
       <div class="ctrl-label">
         <span>Time Window</span>
-        <span id="year-label">2000 – 2026</span>
+        <span id="year-label">2020 – 2026</span>
       </div>
       <div class="era-grid" id="era-presets"></div>
-      <div class="range-row">
-        <span style="color:var(--muted);width:34px" id="min-yr-val">2000</span>
-        <input type="range" id="year-min" min="1998" max="2026" value="2000" />
-      </div>
-      <div class="range-row">
-        <span style="color:var(--muted);width:34px" id="max-yr-val">2026</span>
-        <input type="range" id="year-max" min="1998" max="2026" value="2026" />
+      <div class="dual-range-wrap">
+        <div class="dual-range" id="dual-range">
+          <div class="dual-track"></div>
+          <div class="dual-fill" id="dual-fill"></div>
+          <input type="range" id="year-min" min="2000" max="2026" value="2020" aria-label="Start year" />
+          <input type="range" id="year-max" min="2000" max="2026" value="2026" aria-label="End year" />
+        </div>
+        <div class="dual-bounds">
+          <span id="min-yr-val">2020</span>
+          <span id="max-yr-val">2026</span>
+        </div>
       </div>
     </div>
 
@@ -412,36 +729,49 @@
 
   <main class="canvas-wrap">
     <div class="overlay-controls">
-      <button class="btn" id="btn-toggle-left">Hide Filters</button>
-      <button class="btn" id="btn-genre-layout">Group by Genre</button>
+      <button class="btn" id="btn-toggle-left">Filters</button>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search artist (e.g. St Vincent, Annie Clark)..." autocomplete="off" />
+        <button class="search-clear" id="search-clear" title="Clear search">×</button>
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="btn active" id="btn-genre-layout">Group by Genre</button>
       <button class="btn" id="btn-fit">Fit Graph</button>
       <button class="btn" id="btn-reheat">Re-layout</button>
-      <button class="btn" id="btn-toggle-right">Hide Inspector</button>
+      <button class="btn" id="btn-toggle-right">Inspector</button>
     </div>
     <svg id="graph"></svg>
     <div class="legend" id="legend"></div>
   </main>
 
-  <aside class="right" id="inspector">
-    <div class="card">
-      <h3>Inspector</h3>
-      <div style="color:var(--muted);line-height:1.45;">
-        Click any <b>artist node</b> to view their profile and projects, or click any <b>edge</b> to inspect the exact tracks & albums linking two collaborators.
-      </div>
+  <aside class="right" id="inspector-drawer">
+    <div class="drawer-head">
+      <strong>Inspector</strong>
+      <button class="btn" id="btn-close-right">Close</button>
     </div>
-    <div class="card">
-      <h3>Top Filtered Collaborators</h3>
-      <div id="top-list"></div>
+    <div id="inspector">
+      <div class="card">
+        <h3>Inspector</h3>
+        <div style="color:var(--muted);line-height:1.45;">
+          Tap any <b>artist node</b> to view their profile and projects, or tap any <b>edge</b> to inspect the exact tracks &amp; albums linking two collaborators.
+        </div>
+      </div>
+      <div class="card" style="margin-top:10px;">
+        <h3>Top Filtered Collaborators</h3>
+        <div id="top-list"></div>
+      </div>
     </div>
   </aside>
 
   <section class="timeline-bar">
     <div class="timeline-head">
-      <span>Collaborating Works Per Year (Filtered by Genre &amp; Role — click bar or adjust sliders)</span>
+      <span>Works Per Year (Filtered by Genre &amp; Role — tap a bar to isolate year)</span>
       <span id="timeline-note"></span>
     </div>
     <svg id="timeline"></svg>
   </section>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
 </div>
 
 <div class="tooltip" id="tooltip"></div>
@@ -455,16 +785,17 @@ const GENRE_COLORS = {
   "Country": "#fb923c",
   "Electronic & Ambient": "#a78bfa",
   "Classical & Score": "#facc15",
-  "Uncategorized": "#64748b",
 };
+
+const GENRE_SECTORS = Object.keys(GENRE_COLORS);
 
 const ALL_ROLES = [
   { id: "primary", label: "Primary Artist", defaultOn: true },
-  { id: "band_member", label: "Band Member", defaultOn: true },
   { id: "producer", label: "Producer", defaultOn: true },
   { id: "performer", label: "Instrument / Vocal", defaultOn: true },
-  { id: "writer", label: "Writer / Composer", defaultOn: true },
-  { id: "arranger", label: "Arranger / Orch.", defaultOn: true },
+  { id: "band_member", label: "Band Member", defaultOn: false },
+  { id: "writer", label: "Writer / Composer", defaultOn: false },
+  { id: "arranger", label: "Arranger / Orch.", defaultOn: false },
   { id: "technical", label: "Mix / Recording / Eng.", defaultOn: false },
 ];
 
@@ -476,12 +807,17 @@ const ERA_PRESETS = [
   { label: "2020–2026 Pop & Scores", min: 2020, max: 2026 },
 ];
 
+const YEAR_BOUND_MIN = 2000;
+const YEAR_BOUND_MAX = 2026;
+
 let BUNDLE = null;
 let artistMap = new Map();
 let workMap = new Map();
+let availableRoles = [];
+let sortedGenres = [];
 
 const state = {
-  yearMin: 2000,
+  yearMin: 2020,
   yearMax: 2026,
   genres: new Set(),
   roles: new Set(ALL_ROLES.filter(r => r.defaultOn).map(r => r.id)),
@@ -490,10 +826,11 @@ const state = {
   includeGroups: true,
   excludeLiveComp: true,
   includeTriads: true,
-  groupByGenre: false,
+  groupByGenre: true,
   showAllLabels: false,
   zoomScale: 1,
   search: "",
+  pinnedArtistId: null,
   selectedNodeId: null,
   selectedEdgeKey: null,
 };
@@ -502,6 +839,53 @@ let simulation = null;
 let svg, zoomLayer, genreAnchorG, linkG, nodeG, labelG, zoomBehavior;
 let currentNodes = [];
 let currentLinks = [];
+
+function normalizeSearch(str) {
+  return (str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[.'’`"/,&()-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function matchesArtistQuery(artist, normQ) {
+  if (!normQ) return true;
+  if (artist._searchHaystack) return artist._searchHaystack.includes(normQ);
+  const hay = normalizeSearch(`${artist.name || ""} ${artist.disambiguation || ""}`);
+  artist._searchHaystack = hay;
+  return hay.includes(normQ);
+}
+
+function isMobileView() {
+  return window.matchMedia("(max-width: 900px)").matches;
+}
+
+function openInspectorIfMobile() {
+  if (isMobileView()) {
+    const layoutEl = document.querySelector(".layout");
+    layoutEl.classList.remove("open-left");
+    layoutEl.classList.add("open-right");
+  }
+}
+
+function updateToggleButtonLabels() {
+  const layoutEl = document.querySelector(".layout");
+  const leftBtn = document.getElementById("btn-toggle-left");
+  const rightBtn = document.getElementById("btn-toggle-right");
+  if (isMobileView()) {
+    leftBtn.textContent = "Filters";
+    rightBtn.textContent = "Inspector";
+    leftBtn.classList.toggle("active", layoutEl.classList.contains("open-left"));
+    rightBtn.classList.toggle("active", layoutEl.classList.contains("open-right"));
+  } else {
+    leftBtn.textContent = layoutEl.classList.contains("hide-left") ? "Show Filters" : "Hide Filters";
+    rightBtn.textContent = layoutEl.classList.contains("hide-right") ? "Show Inspector" : "Hide Inspector";
+    leftBtn.classList.remove("active");
+    rightBtn.classList.remove("active");
+  }
+}
 
 async function loadBundle() {
   if (window.GRAPH_BUNDLE) {
@@ -512,8 +896,49 @@ async function loadBundle() {
   return resp.json();
 }
 
+function syncDualSliderUI() {
+  const minEl = document.getElementById("year-min");
+  const maxEl = document.getElementById("year-max");
+  const fill = document.getElementById("dual-fill");
+  minEl.value = state.yearMin;
+  maxEl.value = state.yearMax;
+
+  const span = YEAR_BOUND_MAX - YEAR_BOUND_MIN;
+  const leftPct = ((state.yearMin - YEAR_BOUND_MIN) / span) * 100;
+  const rightPct = ((state.yearMax - YEAR_BOUND_MIN) / span) * 100;
+  fill.style.left = `${leftPct}%`;
+  fill.style.width = `${Math.max(0, rightPct - leftPct)}%`;
+
+  // Keep lower thumb grabbable even when both thumbs meet at the right edge
+  minEl.style.zIndex = state.yearMin >= YEAR_BOUND_MAX - 2 ? "4" : "3";
+  maxEl.style.zIndex = state.yearMin >= YEAR_BOUND_MAX - 2 ? "3" : "4";
+}
+
+function syncEraHighlight() {
+  document.getElementById("min-yr-val").textContent = state.yearMin;
+  document.getElementById("max-yr-val").textContent = state.yearMax;
+  document.getElementById("year-label").textContent = `${state.yearMin} – ${state.yearMax}`;
+  syncDualSliderUI();
+  const btns = document.querySelectorAll("#era-presets .era-btn");
+  ERA_PRESETS.forEach((era, i) => {
+    btns[i].classList.toggle("active", era.min === state.yearMin && era.max === state.yearMax);
+  });
+}
+
+function syncGenrePills() {
+  document.querySelectorAll("#genre-pills .pill").forEach(p => {
+    p.classList.toggle("active", state.genres.has(p.dataset.genre));
+  });
+}
+
+function syncRolePills() {
+  document.querySelectorAll("#role-pills .pill").forEach(p => {
+    p.classList.toggle("active", state.roles.has(p.dataset.role));
+  });
+}
+
 function initUI() {
-  // Legend
+  // Legend (real genres only)
   const legend = document.getElementById("legend");
   Object.entries(GENRE_COLORS).forEach(([g, col]) => {
     const item = document.createElement("div");
@@ -524,27 +949,30 @@ function initUI() {
 
   // Era presets
   const eraWrap = document.getElementById("era-presets");
-  ERA_PRESETS.forEach((era, idx) => {
+  ERA_PRESETS.forEach((era) => {
     const btn = document.createElement("button");
-    btn.className = "era-btn" + (idx === 0 ? " active" : "");
+    btn.className = "era-btn" + (era.min === state.yearMin && era.max === state.yearMax ? " active" : "");
     btn.textContent = era.label;
     btn.onclick = () => {
       state.yearMin = era.min;
       state.yearMax = era.max;
-      document.getElementById("year-min").value = era.min;
-      document.getElementById("year-max").value = era.max;
       syncEraHighlight();
       updateGraph();
     };
     eraWrap.appendChild(btn);
   });
+  syncEraHighlight();
 
-  // Genre pills
+  // Genre pills (exclude Uncategorized)
   const genreCounts = new Map();
   BUNDLE.works.forEach(w => {
-    w.macro_genres.forEach(g => genreCounts.set(g, (genreCounts.get(g) || 0) + 1));
+    w.macro_genres.forEach(g => {
+      if (GENRE_COLORS[g]) {
+        genreCounts.set(g, (genreCounts.get(g) || 0) + 1);
+      }
+    });
   });
-  const sortedGenres = [...genreCounts.entries()]
+  sortedGenres = [...genreCounts.entries()]
     .sort((a, b) => b[1] - a[1])
     .map(([g]) => g);
 
@@ -554,9 +982,8 @@ function initUI() {
     const pill = document.createElement("div");
     pill.className = "pill active";
     pill.dataset.genre = g;
-    pill.innerHTML = `<span class="dot" style="background:${GENRE_COLORS[g] || '#64748b'}"></span><span>${g}</span>`;
+    pill.innerHTML = `<span class="dot" style="background:${GENRE_COLORS[g]}"></span><span>${g}</span>`;
     pill.onclick = () => {
-      // If all were active, clicking one isolates it for quick data exploration; otherwise toggle
       if (state.genres.size === sortedGenres.length) {
         state.genres = new Set([g]);
       } else if (state.genres.has(g)) {
@@ -578,11 +1005,16 @@ function initUI() {
     updateGraph();
   };
 
-  // Role pills
+  // Role pills (only show roles that have credits in the dataset)
+  const presentRoleBuckets = new Set(BUNDLE.credits.map(c => c.role_bucket));
+  availableRoles = ALL_ROLES.filter(r => presentRoleBuckets.has(r.id));
+  state.roles = new Set(availableRoles.filter(r => r.defaultOn).map(r => r.id));
+
   const roleWrap = document.getElementById("role-pills");
-  ALL_ROLES.forEach(r => {
+  availableRoles.forEach(r => {
     const pill = document.createElement("div");
     pill.className = "pill" + (state.roles.has(r.id) ? " active" : "");
+    pill.dataset.role = r.id;
     pill.textContent = r.label;
     pill.onclick = () => {
       if (state.roles.has(r.id)) {
@@ -590,24 +1022,22 @@ function initUI() {
       } else {
         state.roles.add(r.id);
       }
-      pill.classList.toggle("active", state.roles.has(r.id));
+      syncRolePills();
       updateGraph();
     };
     roleWrap.appendChild(pill);
   });
 
-  // Sliders & toggles
+  // Dual-thumb Year Range Slider
   const yrMinEl = document.getElementById("year-min");
   const yrMaxEl = document.getElementById("year-max");
   yrMinEl.oninput = () => {
     state.yearMin = Math.min(+yrMinEl.value, state.yearMax);
-    yrMinEl.value = state.yearMin;
     syncEraHighlight();
     updateGraph();
   };
   yrMaxEl.oninput = () => {
     state.yearMax = Math.max(+yrMaxEl.value, state.yearMin);
-    yrMaxEl.value = state.yearMax;
     syncEraHighlight();
     updateGraph();
   };
@@ -638,10 +1068,34 @@ function initUI() {
     state.showAllLabels = e.target.checked;
     applyHighlight();
   };
-  document.getElementById("search-input").oninput = (e) => {
-    state.search = e.target.value.trim().toLowerCase();
+
+  // Search box + full-dataset dropdown
+  const searchInput = document.getElementById("search-input");
+  const searchClear = document.getElementById("search-clear");
+  const searchResults = document.getElementById("search-results");
+
+  searchInput.oninput = (e) => {
+    state.search = normalizeSearch(e.target.value);
+    searchClear.style.display = e.target.value ? "block" : "none";
+    renderSearchDropdown();
     applyHighlight();
   };
+  searchInput.onfocus = () => {
+    if (state.search) renderSearchDropdown();
+  };
+  searchClear.onclick = () => {
+    searchInput.value = "";
+    state.search = "";
+    state.pinnedArtistId = null;
+    searchClear.style.display = "none";
+    searchResults.style.display = "none";
+    updateGraph();
+  };
+  document.addEventListener("click", (ev) => {
+    if (!ev.target.closest(".search-box")) {
+      searchResults.style.display = "none";
+    }
+  });
 
   // SVG init
   svg = d3.select("#graph");
@@ -666,6 +1120,7 @@ function initUI() {
   svg.call(zoomBehavior);
 
   const genreLayoutBtn = document.getElementById("btn-genre-layout");
+  genreLayoutBtn.classList.toggle("active", state.groupByGenre);
   genreLayoutBtn.onclick = () => {
     state.groupByGenre = !state.groupByGenre;
     genreLayoutBtn.classList.toggle("active", state.groupByGenre);
@@ -679,19 +1134,40 @@ function initUI() {
   const layoutEl = document.querySelector(".layout");
   const leftBtn = document.getElementById("btn-toggle-left");
   const rightBtn = document.getElementById("btn-toggle-right");
-  leftBtn.onclick = () => {
-    const hidden = layoutEl.classList.toggle("hide-left");
-    leftBtn.textContent = hidden ? "Show Filters" : "Hide Filters";
-  };
-  rightBtn.onclick = () => {
-    const hidden = layoutEl.classList.toggle("hide-right");
-    rightBtn.textContent = hidden ? "Show Inspector" : "Hide Inspector";
+  const closeDrawers = () => {
+    layoutEl.classList.remove("open-left", "open-right");
+    updateToggleButtonLabels();
   };
 
+  leftBtn.onclick = () => {
+    if (isMobileView()) {
+      const opening = !layoutEl.classList.contains("open-left");
+      layoutEl.classList.remove("open-right");
+      layoutEl.classList.toggle("open-left", opening);
+    } else {
+      layoutEl.classList.toggle("hide-left");
+    }
+    updateToggleButtonLabels();
+  };
+  rightBtn.onclick = () => {
+    if (isMobileView()) {
+      const opening = !layoutEl.classList.contains("open-right");
+      layoutEl.classList.remove("open-left");
+      layoutEl.classList.toggle("open-right", opening);
+    } else {
+      layoutEl.classList.toggle("hide-right");
+    }
+    updateToggleButtonLabels();
+  };
+  document.getElementById("btn-close-left").onclick = closeDrawers;
+  document.getElementById("btn-close-right").onclick = closeDrawers;
+  document.getElementById("drawer-backdrop").onclick = closeDrawers;
+  updateToggleButtonLabels();
+  window.addEventListener("resize", updateToggleButtonLabels);
+
   let lastYearGenreCounts = null;
-  const origRenderTimeline = renderTimeline;
   window._redrawOnResize = () => {
-    if (lastYearGenreCounts) origRenderTimeline(lastYearGenreCounts);
+    if (lastYearGenreCounts) renderTimeline(lastYearGenreCounts);
   };
   window._setLastTimelineData = (ygc) => { lastYearGenreCounts = ygc; };
 
@@ -701,25 +1177,147 @@ function initUI() {
   }).observe(document.querySelector("main.canvas-wrap"));
 }
 
-function syncGenrePills() {
-  document.querySelectorAll("#genre-pills .pill").forEach(p => {
-    p.classList.toggle("active", state.genres.has(p.dataset.genre));
+function getArtistFilterSummary(artistId) {
+  let totalCredits = 0;
+  let minY = 9999, maxY = 0;
+  const roles = new Set();
+  const genres = new Set();
+  for (const c of BUNDLE.credits) {
+    if (c.artist_id !== artistId) continue;
+    const w = workMap.get(c.work_id);
+    if (!w) continue;
+    totalCredits++;
+    roles.add(c.role_bucket);
+    if (w.year != null) {
+      minY = Math.min(minY, w.year);
+      maxY = Math.max(maxY, w.year);
+    }
+    w.macro_genres.forEach(g => {
+      if (GENRE_COLORS[g]) genres.add(g);
+    });
+  }
+  return { totalCredits, minY, maxY, roles: [...roles], genres: [...genres] };
+}
+
+function renderSearchDropdown() {
+  const box = document.getElementById("search-results");
+  const q = state.search;
+  if (!q) {
+    box.style.display = "none";
+    return;
+  }
+  const inGraphIds = new Set(currentNodes.map(n => n.artist_id));
+  const matches = BUNDLE.artists
+    .filter(a => matchesArtistQuery(a, q))
+    .sort((a, b) => {
+      const aIn = inGraphIds.has(a.artist_id) ? 1 : 0;
+      const bIn = inGraphIds.has(b.artist_id) ? 1 : 0;
+      if (aIn !== bIn) return bIn - aIn;
+      return a.name.localeCompare(b.name);
+    })
+    .slice(0, 14);
+
+  if (!matches.length) {
+    box.innerHTML = `<div class="search-item"><div class="search-item-sub">No matching artists in MusicBrainz dataset.</div></div>`;
+    box.style.display = "block";
+    return;
+  }
+
+  box.innerHTML = matches.map(a => {
+    const inView = inGraphIds.has(a.artist_id);
+    const info = getArtistFilterSummary(a.artist_id);
+    const yrLabel = info.minY <= info.maxY
+      ? (info.minY === info.maxY ? `${info.minY}` : `${info.minY}–${info.maxY}`)
+      : "year unknown";
+    const subParts = [];
+    if (a.disambiguation) subParts.push(a.disambiguation);
+    subParts.push(`${info.totalCredits} credit(s) · ${yrLabel}`);
+    return `
+      <div class="search-item" data-aid="${a.artist_id}">
+        <div class="search-item-title">
+          <span>${a.name}</span>
+          <span class="search-tag ${inView ? "in-view" : ""}">${inView ? "In graph" : "Show in graph"}</span>
+        </div>
+        <div class="search-item-sub">${subParts.join(" · ")}</div>
+      </div>
+    `;
+  }).join("");
+  box.style.display = "block";
+
+  box.querySelectorAll(".search-item[data-aid]").forEach(item => {
+    item.onclick = () => {
+      focusArtistFromSearch(item.dataset.aid);
+      box.style.display = "none";
+    };
   });
 }
 
-function syncEraHighlight() {
-  document.getElementById("min-yr-val").textContent = state.yearMin;
-  document.getElementById("max-yr-val").textContent = state.yearMax;
-  document.getElementById("year-label").textContent = `${state.yearMin} – ${state.yearMax}`;
-  const btns = document.querySelectorAll("#era-presets .era-btn");
-  ERA_PRESETS.forEach((era, i) => {
-    btns[i].classList.toggle("active", era.min === state.yearMin && era.max === state.yearMax);
+function focusArtistFromSearch(aid) {
+  const artist = artistMap.get(aid);
+  if (!artist) return;
+
+  state.pinnedArtistId = aid;
+  state.selectedNodeId = aid;
+  state.selectedEdgeKey = null;
+
+  // Ensure filters don't completely hide this artist's works
+  let needsExpand = false;
+  const info = getArtistFilterSummary(aid);
+  if (!state.includeGroups && artist.artist_type !== "Person") {
+    state.includeGroups = true;
+    document.getElementById("toggle-groups").checked = true;
+    needsExpand = true;
+  }
+  if (info.minY <= info.maxY && (info.maxY < state.yearMin || info.minY > state.yearMax)) {
+    state.yearMin = Math.min(state.yearMin, info.minY);
+    state.yearMax = Math.max(state.yearMax, info.maxY);
+    syncEraHighlight();
+    needsExpand = true;
+  }
+  if (info.roles.length && !info.roles.some(r => state.roles.has(r))) {
+    info.roles.forEach(r => state.roles.add(r));
+    syncRolePills();
+    needsExpand = true;
+  }
+  if (info.genres.length && !info.genres.some(g => state.genres.has(g))) {
+    info.genres.forEach(g => state.genres.add(g));
+    syncGenrePills();
+    needsExpand = true;
+  }
+
+  // Check if artist is excluded only by Live/Compilations
+  const hasVisibleWork = BUNDLE.credits.some(c => {
+    if (c.artist_id !== aid || !state.roles.has(c.role_bucket)) return false;
+    const w = workMap.get(c.work_id);
+    if (!w) return false;
+    if (state.excludeLiveComp && (w.release_kind === "Live" || w.release_kind === "Compilation")) return false;
+    if (w.year == null || w.year < state.yearMin || w.year > state.yearMax) return false;
+    return w.macro_genres.some(g => state.genres.has(g));
   });
+  if (!hasVisibleWork && state.excludeLiveComp) {
+    state.excludeLiveComp = false;
+    document.getElementById("toggle-studio").checked = false;
+    needsExpand = true;
+  }
+
+  const searchInput = document.getElementById("search-input");
+  searchInput.value = artist.name;
+  state.search = normalizeSearch(artist.name);
+  document.getElementById("search-clear").style.display = "block";
+
+  if (needsExpand || !currentNodes.some(n => n.artist_id === aid)) {
+    updateGraph();
+  } else {
+    const node = currentNodes.find(n => n.artist_id === aid);
+    if (node) renderNodeInspector(node);
+    applyHighlight();
+  }
+  openInspectorIfMobile();
 }
 
 function buildFilteredProjection() {
-  const workParticipants = new Map(); // work_id -> Map<artist_id, Set<role>>
-  const yearGenreCounts = new Map(); // year -> Map<genre, Set<rg_id>>
+  const workParticipants = new Map();
+  const yearGenreCounts = new Map();
 
   for (const c of BUNDLE.credits) {
     if (!state.roles.has(c.role_bucket)) continue;
@@ -751,7 +1349,6 @@ function buildFilteredProjection() {
     pm.get(a.artist_id).add(c.role_bucket);
   }
 
-  // Score collaborators directly connected to Aaron (or band co-appearances) to keep top N crisp
   const aaronId = BUNDLE.aaron_id;
   const artistScore = new Map();
   const artistProjects = new Map();
@@ -772,7 +1369,7 @@ function buildFilteredProjection() {
       if (!artistGenres.has(aid)) artistGenres.set(aid, new Map());
       const gm = artistGenres.get(aid);
       for (const g of w.macro_genres) {
-        if (g !== "Uncategorized" && state.genres.has(g)) gm.set(g, (gm.get(g) || 0) + 1);
+        if (GENRE_COLORS[g] && state.genres.has(g)) gm.set(g, (gm.get(g) || 0) + 1);
       }
       if (!artistRoles.has(aid)) artistRoles.set(aid, new Set());
       roles.forEach(r => artistRoles.get(aid).add(r));
@@ -780,8 +1377,8 @@ function buildFilteredProjection() {
   }
 
   for (const [aid, rgs] of artistProjects.entries()) {
-    if (aid !== aaronId && rgs.size < state.minProjects) continue;
-    const bonus = aid === aaronId ? 1e9 : (artistMap.get(aid).is_core_band ? 5000 : 0);
+    if (aid !== aaronId && aid !== state.pinnedArtistId && rgs.size < state.minProjects) continue;
+    const bonus = aid === aaronId ? 1e9 : (aid === state.pinnedArtistId ? 1e6 : (artistMap.get(aid).is_core_band ? 5000 : 0));
     artistScore.set(aid, bonus + rgs.size * 10 + (artistTracks.get(aid) || 0));
   }
 
@@ -792,7 +1389,6 @@ function buildFilteredProjection() {
       .map(([aid]) => aid)
   );
 
-  // Build projected edges among keptIds
   const edgeMap = new Map();
   for (const wid of activeWorks) {
     const pm = workParticipants.get(wid);
@@ -812,7 +1408,7 @@ function buildFilteredProjection() {
             key,
             source: u,
             target: v,
-            projects: new Map(), // rgKey -> {title, year, kind, genres, tracks: []}
+            projects: new Map(),
             trackCount: 0,
             minYear: 9999,
             maxYear: 0,
@@ -826,14 +1422,14 @@ function buildFilteredProjection() {
           e.maxYear = Math.max(e.maxYear, w.year);
         }
         for (const g of w.macro_genres) {
-          if (g !== "Uncategorized" && state.genres.has(g)) e.genreCounts.set(g, (e.genreCounts.get(g) || 0) + 1);
+          if (GENRE_COLORS[g] && state.genres.has(g)) e.genreCounts.set(g, (e.genreCounts.get(g) || 0) + 1);
         }
         if (!e.projects.has(rgKey)) {
           e.projects.set(rgKey, {
             title: w.rg_title,
             year: w.year,
             kind: w.release_kind,
-            genres: w.macro_genres,
+            genres: w.macro_genres.filter(g => GENRE_COLORS[g]),
             tracks: [],
           });
         }
@@ -850,7 +1446,9 @@ function buildFilteredProjection() {
   const nodes = [...keptIds].map(aid => {
     const a = artistMap.get(aid);
     const gm = artistGenres.get(aid);
-    let topGenre = a.macro_genres.find(g => state.genres.has(g)) || a.macro_genres[0] || "Uncategorized";
+    let topGenre = a.macro_genres.find(g => GENRE_COLORS[g] && state.genres.has(g))
+      || a.macro_genres.find(g => GENRE_COLORS[g])
+      || "Indie & Alternative";
     if (gm && gm.size > 0) {
       topGenre = [...gm.entries()].sort((x, y) => y[1] - x[1])[0][0];
     }
@@ -870,7 +1468,7 @@ function buildFilteredProjection() {
     const projCount = e.projects.size;
     const topGenre = e.genreCounts.size
       ? [...e.genreCounts.entries()].sort((a, b) => b[1] - a[1])[0][0]
-      : "Uncategorized";
+      : "Indie & Alternative";
     return {
       ...e,
       projCount,
@@ -885,7 +1483,6 @@ function buildFilteredProjection() {
 function updateGraph() {
   const { nodes, links, activeWorksCount, yearGenreCounts } = buildFilteredProjection();
 
-  // Preserve previous coordinates for smooth transitions
   const prevPos = new Map(currentNodes.map(n => [n.artist_id, { x: n.x, y: n.y, vx: n.vx, vy: n.vy }]));
   const wrap = document.querySelector("main.canvas-wrap").getBoundingClientRect();
   const cx = wrap.width / 2, cy = wrap.height / 2;
@@ -914,15 +1511,6 @@ function updateGraph() {
 
   if (simulation) simulation.stop();
 
-  const GENRE_SECTORS = [
-    "Indie & Alternative",
-    "Folk & Americana",
-    "Pop",
-    "Country",
-    "Electronic & Ambient",
-    "Classical & Score",
-    "Uncategorized",
-  ];
   const activeGenreCounts = new Map();
   nodes.forEach(n => {
     if (!n.is_aaron) {
@@ -934,7 +1522,6 @@ function updateGraph() {
   genreAnchorG.selectAll("*").remove();
 
   if (state.groupByGenre && activeGenres.length > 0) {
-    // Allocate angular sectors proportional to sqrt(nodeCount) so large genres get room
     const weights = activeGenres.map(g => Math.max(1.2, Math.sqrt(activeGenreCounts.get(g) || 1)));
     const totalW = weights.reduce((a, b) => a + b, 0);
     let cursorAng = -Math.PI * 0.72;
@@ -951,7 +1538,6 @@ function updateGraph() {
       });
     });
 
-    // Dynamic halo circles updated as nodes settle
     const hullData = activeGenres.map(g => ({ genre: g }));
     genreAnchorG.selectAll("circle.genre-halo")
       .data(hullData, d => d.genre)
@@ -1016,6 +1602,7 @@ function updateGraph() {
       state.selectedNodeId = null;
       renderEdgeInspector(d);
       applyHighlight();
+      openInspectorIfMobile();
     });
   const linkMerged = linkEnter.merge(linkSel)
     .attr("stroke", d => GENRE_COLORS[d.topGenre] || "#475569")
@@ -1052,6 +1639,7 @@ function updateGraph() {
       state.selectedEdgeKey = null;
       renderNodeInspector(d);
       applyHighlight();
+      openInspectorIfMobile();
     });
   const nodeMerged = nodeEnter.merge(nodeSel)
     .attr("r", d => d.radius)
@@ -1142,6 +1730,7 @@ function updateGraph() {
     renderTopList(nodes);
   }
   renderTimeline(yearGenreCounts);
+  if (state.search) renderSearchDropdown();
   applyHighlight();
 }
 
@@ -1160,7 +1749,7 @@ function fitToView(animate = true) {
   if (!isFinite(minX)) return;
   const bw = Math.max(80, maxX - minX);
   const bh = Math.max(80, maxY - minY);
-  const scale = Math.min(1.6, Math.max(0.28, 0.88 * Math.min(wrap.width / bw, wrap.height / bh)));
+  const scale = Math.min(1.6, Math.max(0.24, 0.86 * Math.min(wrap.width / bw, wrap.height / bh)));
   const tx = wrap.width / 2 - scale * ((minX + maxX) / 2);
   const ty = wrap.height / 2 - scale * ((minY + maxY) / 2);
   const t = d3.zoomIdentity.translate(tx, ty).scale(scale);
@@ -1195,8 +1784,8 @@ function applyHighlight() {
   }
 
   nodeG.selectAll("circle").attr("opacity", d => {
-    if (q && !d.name.toLowerCase().includes(q)) return 0.15;
     if (selNode && !neighborSet.has(d.artist_id)) return 0.18;
+    if (!selNode && q && !matchesArtistQuery(d, q)) return 0.15;
     return 1;
   });
 
@@ -1205,8 +1794,8 @@ function applyHighlight() {
     if (selEdge) return d.key === selEdge ? 0.95 : 0.06;
     if (selNode) return (s === selNode || t === selNode) ? 0.85 : 0.05;
     if (q) {
-      const sm = nodeName(d.source).toLowerCase().includes(q);
-      const tm = nodeName(d.target).toLowerCase().includes(q);
+      const sm = matchesArtistQuery(artistMap.get(s) || { name: nodeName(d.source) }, q);
+      const tm = matchesArtistQuery(artistMap.get(t) || { name: nodeName(d.target) }, q);
       return (sm || tm) ? 0.75 : 0.05;
     }
     const touchesAaron = s === BUNDLE.aaron_id || t === BUNDLE.aaron_id;
@@ -1215,8 +1804,8 @@ function applyHighlight() {
 
   labelG.selectAll("text").attr("opacity", d => {
     if (d._hovered) return 1;
-    if (q) return d.name.toLowerCase().includes(q) ? 1 : 0.06;
     if (selNode) return neighborSet.has(d.artist_id) ? 1 : 0.06;
+    if (q) return matchesArtistQuery(d, q) ? 1 : 0.06;
     if (state.showAllLabels || state.zoomScale >= 1.85) return 0.94;
     if (d.is_aaron || d.is_core_band || d.projCount >= 4) return 0.95;
     return 0;
@@ -1225,6 +1814,7 @@ function applyHighlight() {
 
 function renderTopList(nodes) {
   const el = document.getElementById("top-list");
+  if (!el) return;
   const top = nodes
     .filter(n => !n.is_aaron)
     .sort((a, b) => (b.projCount - a.projCount) || (b.trackCount - a.trackCount))
@@ -1264,6 +1854,7 @@ function renderNodeInspector(node) {
   insp.innerHTML = `
     <div class="card">
       <h3>${node.name}</h3>
+      ${node.disambiguation ? `<div style="color:var(--muted);font-size:11px;margin-bottom:6px;">${node.disambiguation}</div>` : ""}
       <div style="margin-bottom:6px;">
         <span class="badge">${node.artist_type}</span>
         <span class="badge" style="color:${GENRE_COLORS[node.topGenre]}">${node.topGenre}</span>
@@ -1277,7 +1868,7 @@ function renderNodeInspector(node) {
         <button class="btn" id="clear-sel">Back to Overview</button>
       </div>
     </div>
-    <div class="card">
+    <div class="card" style="margin-top:10px;">
       <h3>Collaborations (${nbrLinks.length})</h3>
       <div id="nbr-list">
         ${nbrLinks.map(l => {
@@ -1321,7 +1912,7 @@ function renderEdgeInspector(edge) {
       </div>
       <button class="btn" id="clear-sel">Back to Overview</button>
     </div>
-    <div class="card">
+    <div class="card" style="margin-top:10px;">
       <h3>Liner-Note Evidence</h3>
       ${projects.map(p => `
         <div style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
@@ -1349,10 +1940,10 @@ function resetInspector() {
     <div class="card">
       <h3>Inspector</h3>
       <div style="color:var(--muted);line-height:1.45;">
-        Click any <b>artist node</b> to view their profile and projects, or click any <b>edge</b> to inspect the exact tracks & albums linking two collaborators.
+        Tap any <b>artist node</b> to view their profile and projects, or tap any <b>edge</b> to inspect the exact tracks &amp; albums linking two collaborators.
       </div>
     </div>
-    <div class="card">
+    <div class="card" style="margin-top:10px;">
       <h3>Top Filtered Collaborators</h3>
       <div id="top-list"></div>
     </div>
@@ -1364,11 +1955,11 @@ function resetInspector() {
 function renderTimeline(yearGenreCounts) {
   const svgT = d3.select("#timeline");
   const rect = svgT.node().getBoundingClientRect();
-  const width = rect.width || 600, height = rect.height || 82;
+  const width = rect.width || 600, height = rect.height || 68;
   svgT.selectAll("*").remove();
 
-  const years = d3.range(1999, 2027);
-  const margin = { top: 6, right: 8, bottom: 18, left: 26 };
+  const years = d3.range(YEAR_BOUND_MIN, YEAR_BOUND_MAX + 1);
+  const margin = { top: 4, right: 6, bottom: 16, left: 22 };
   const innerW = width - margin.left - margin.right;
   const innerH = height - margin.top - margin.bottom;
 
@@ -1405,8 +1996,6 @@ function renderTimeline(yearGenreCounts) {
         .on("click", () => {
           state.yearMin = d.year;
           state.yearMax = d.year;
-          document.getElementById("year-min").value = d.year;
-          document.getElementById("year-max").value = d.year;
           syncEraHighlight();
           updateGraph();
         });
@@ -1423,10 +2012,11 @@ function renderTimeline(yearGenreCounts) {
     .style("font-size", "10px");
 
   const totalProjects = d3.sum(data.filter(d => d.year >= state.yearMin && d.year <= state.yearMax), d => d.total);
-  document.getElementById("timeline-note").textContent = `${totalProjects} release-group/year entries in window`;
+  document.getElementById("timeline-note").textContent = `${totalProjects} entries`;
 }
 
 function showTooltip(ev, html) {
+  if (isMobileView()) return;
   const tip = document.getElementById("tooltip");
   tip.innerHTML = html;
   tip.style.display = "block";
